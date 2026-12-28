@@ -1,145 +1,124 @@
 <view class="page-shell">
-  <view class="topbar">
-    <view class="brand">
-      <view class="brand-mark">咕</view>
-      <view class="brand-copy">
-        <text class="brand-title">咕嘎英语岛</text>
-        <text class="brand-subtitle">GUGA ENGLISH ISLAND</text>
-      </view>
+  <view wx:if="{{navActive === 'home'}}">
+    <view class="heading">
+      <view class="greeting">你好，小岛民！<image src="/images/rays.svg" /></view>
+      <button class="totals" data-view="me" bindtap="onNavTap">
+        <image src="/images/fire.svg" />{{streak}}天<image src="/images/star.svg" />{{stars}}
+      </button>
     </view>
-    <view class="top-actions">
-      <button class="streak-pill" bindtap="showToast" data-message="你已经连续学习 {{streak}} 天啦，明天也见！">🔥 <text class="streak-count">{{streak}}</text><text class="streak-label">天连续学习</text></button>
-      <button class="avatar-button" bindtap="openParentReport">🐨</button>
+    <view class="hero">
+      <image class="sea" src="/images/sea.svg" />
+      <image class="island" src="/images/island.svg" />
+      <text class="bubble">Hello!</text>
+      <view class="lesson-copy">
+        <view class="lesson-number"><image src="/images/courses.svg" />第 {{current.id}} 课</view>
+        <view class="lesson-title">{{current.title}}</view>
+        <view class="lesson-subtitle">{{current.subtitle}}</view>
+      </view>
+      <button class="primary continue" bindtap="onLessonTap"><view class="play"></view>{{current.done ? '再学一次' : '继续学习'}}</button>
+    </view>
+    <view class="activities">
+      <button wx:for="{{activities}}" wx:key="id" class="activity {{item.id}}" data-activity="{{item.id}}" bindtap="onNavTap">
+        <image class="activity-art" mode="aspectFit" src="/images/{{item.id}}.svg" />
+        {{item.label}}
+        <image class="arrow" src="/images/arrow.svg" />
+      </button>
     </view>
   </view>
 
-  <view class="content">
-    <view class="hero-section">
-      <view class="hero-copy">
-        <view class="eyebrow"><text class="sparkle">✦</text><text>今天也来岛上玩英语吧</text></view>
-        <text class="hero-title">你好呀，小岛民！<text class="hero-title-green">准备好出发了吗？</text></text>
-        <text class="hero-desc">每天 10 分钟，听一听、说一说，\n英语小伙伴会越来越多。</text>
-        <button class="primary-button" bindtap="continueLearning"><text>继续学习</text><text class="button-arrow">→</text></button>
-      </view>
-      <view class="hero-scene">
-        <view class="sun-glow"></view>
-        <view class="cloud cloud-one"></view>
-        <view class="cloud cloud-two"></view>
-        <view class="island-shape"></view>
-        <view class="wave wave-one"></view>
-        <view class="wave wave-two"></view>
-        <text class="hero-koala">🐨</text>
-        <view class="speech-bubble">Let’s go!</view>
-        <text class="hero-butterfly">🦋</text>
-        <text class="hero-flower flower-a">🌼</text>
-        <text class="hero-flower flower-b">🌷</text>
-        <text class="hero-shell shell-a">🐚</text>
-        <text class="hero-shell shell-b">🪸</text>
+  <view wx:elif="{{navActive === 'courses'}}">
+    <view class="heading">我的课程</view>
+    <view class="lesson-grid">
+      <button wx:for="{{lessons}}" wx:key="id" class="card {{item.locked ? 'locked' : ''}}" data-index="{{index}}" bindtap="onLessonTap">
+        <view class="lesson-meta">第 {{item.id}} 课<text>{{item.locked ? '🔒' : item.done ? '已学完' : ''}}</text></view>
+        <view class="art">{{item.art}}</view>
+        <view class="english">{{item.title}}</view>{{item.subtitle}}
+      </button>
+    </view>
+  </view>
+
+  <view wx:elif="{{navActive === 'practice'}}">
+    <view class="switch">
+      <button wx:for="{{activities}}" wx:key="id" data-activity="{{item.id}}" bindtap="onNavTap" class="{{activity === item.id ? 'active' : ''}}">{{item.label}}</button>
+    </view>
+    <view wx:if="{{activity === 'listen'}}" class="panel">
+      <view class="count">{{practiceIndex + 1}} / {{questions.length}}</view>
+      <view class="title">{{questions[practiceIndex].chinese}}</view>
+      <button class="primary" data-word="{{questions[practiceIndex].answer}}" bindtap="playWord"><image src="/images/sound.svg" />听单词</button>
+      <view class="options">
+        <button wx:for="{{questions[practiceIndex].options}}" wx:key="label" class="card {{selectedAnswer === item.label ? (selectedAnswer === questions[practiceIndex].answer ? 'correct' : 'wrong') : ''}}" data-answer="{{item.label}}" bindtap="selectPractice">
+          <view class="art">{{item.art}}</view><text class="english">{{item.label}}</text>
+        </button>
       </view>
     </view>
-
-    <view class="section-block" id="journeySection">
-      <view class="section-heading">
-        <view><text class="section-kicker">MY JOURNEY</text><text class="section-title">我的学习旅程</text></view>
-        <button class="text-button" bindtap="openMap">查看全部 <text>→</text></button>
-      </view>
-      <view class="lesson-grid">
-        <view wx:for="{{lessons}}" wx:key="id" class="lesson-card {{item.status === 'done' ? 'completed' : ''}} {{item.locked ? 'locked' : ''}}" data-lesson="{{item}}" bindtap="onLessonTap">
-          <text class="lesson-number">{{item.number}}</text>
-          <text class="lesson-status">{{item.status === 'locked' ? '🔒' : item.status === 'done' ? '✓' : '→'}}</text>
-          <text class="lesson-title">{{item.title}}</text>
-          <text class="lesson-subtitle">{{item.subtitle}}</text>
-          <text class="lesson-art">{{item.art}}</text>
-        </view>
-      </view>
-    </view>
-
-    <view class="section-block" id="practiceSection">
-      <view class="section-heading">
-        <view><text class="section-kicker">QUICK PRACTICE</text><text class="section-title">小小练习场</text></view>
-        <text class="practice-progress">{{practiceIndex + 1}} / {{questions.length}}</text>
-      </view>
-      <view class="practice-card">
-        <view class="practice-question">
-          <text class="question-type">听音选图片</text>
-          <text class="question-title">{{questions[practiceIndex].prompt}}<text class="question-chinese">{{questions[practiceIndex].chinese}}</text></text>
-          <button class="speak-button" bindtap="playWord" data-word="{{questions[practiceIndex].answer}}"><text class="speaker">🔊</text><text>播放声音</text></button>
-        </view>
-        <view class="practice-options">
-          <button wx:for="{{questions[practiceIndex].options}}" wx:key="label" class="option-button {{selectedAnswer === item.label && item.label === questions[practiceIndex].answer ? 'correct' : ''}} {{selectedAnswer === item.label && item.label !== questions[practiceIndex].answer ? 'wrong' : ''}}" data-answer="{{item.label}}" bindtap="selectPractice">
-            <text class="option-art">{{item.art}}</text><text>{{item.label}}</text>
-          </button>
-        </view>
-      </view>
-    </view>
-
-    <view class="mouth-lab" aria-label="发音小镜子">
-      <view class="mouth-lab-heading">
-        <view>
-          <text class="section-kicker">PRONUNCIATION MIRROR</text>
-          <text class="mouth-title">发音小镜子</text>
-          <text class="mouth-description">点一个声音，看看嘴巴和舌头怎么动，再跟着例词读一读。</text>
-        </view>
-        <text class="mouth-live"><text class="mouth-live-dot"></text>口型演示</text>
-      </view>
-      <view class="mouth-lab-body">
-        <view class="mouth-stage">
-          <text class="mouth-cheek cheek-left"></text><text class="mouth-cheek cheek-right"></text>
-          <text class="mouth-eye eye-left"></text><text class="mouth-eye eye-right"></text>
-          <view class="mouth-graphic shape-{{mouthShape.id}}">
-            <text class="mouth-opening"></text><text class="mouth-teeth"></text><text class="mouth-tongue"></text>
-          </view>
-          <text class="air-line air-line-one"></text><text class="air-line air-line-two"></text>
-        </view>
-        <view class="mouth-info">
-          <view class="mouth-sound-row"><text class="mouth-sound">{{mouthShape.symbol}}</text><text class="mouth-label">{{mouthShape.label}}</text></view>
-          <text class="mouth-hint">{{mouthShape.hint}}</text>
-          <view class="mouth-example"><text>例词</text><button data-mouth="{{mouthShape.id}}" bindtap="playMouthWord">{{mouthShape.word}} <text>🔊</text></button><text>{{mouthShape.meaning}}</text></view>
-        </view>
-      </view>
+    <view wx:elif="{{activity === 'say'}}" class="panel">
+      <view class="title">{{mouthShape.label}} {{mouthShape.symbol}}</view>
+      <view class="hint">{{mouthShape.hint}}</view>
+      <button class="primary" data-word="{{mouthShape.word}}" bindtap="playWord"><image src="/images/sound.svg" />{{mouthShape.word}} {{mouthShape.meaning}}</button>
       <view class="mouth-tabs">
-        <button wx:for="{{mouthShapes}}" wx:key="id" class="mouth-tab {{mouthShape.id === item.id ? 'active' : ''}}" data-mouth="{{item.id}}" bindtap="playMouthWord"><text>{{item.symbol}}</text><text>{{item.label}}</text></button>
+        <button wx:for="{{mouthShapes}}" wx:key="id" class="{{mouthShape.id === item.id ? 'active' : ''}}" data-index="{{index}}" data-word="{{item.word}}" bindtap="playMouthWord">{{item.label}}</button>
       </view>
     </view>
-
-    <view class="section-block">
-      <view class="section-heading">
-        <view><text class="section-kicker">ISLAND FRIENDS</text><text class="section-title">岛上的好朋友</text></view>
-        <button class="text-button" bindtap="showToast" data-message="三位好朋友已经准备好啦！">去看看 <text>→</text></button>
-      </view>
-      <view class="friend-row">
-        <view class="friend-card friend-card-yellow" bindtap="onFriendTap" data-message="兔兔老师说：今天读一个小故事！"><text class="friend-illustration">🐰</text><view class="friend-copy"><text class="friend-name">兔兔老师</text><text class="friend-role">陪你读绘本</text></view><text class="round-arrow">→</text></view>
-        <view class="friend-card friend-card-blue" bindtap="onFriendTap" data-message="多多教练说：Stand up, clap your hands!"><text class="friend-illustration">🐬</text><view class="friend-copy"><text class="friend-name">多多教练</text><text class="friend-role">陪你做动作</text></view><text class="round-arrow">→</text></view>
-        <view class="friend-card friend-card-pink" bindtap="onFriendTap" data-message="咕咕博士说：你一定能答对！"><text class="friend-illustration">🦉</text><view class="friend-copy"><text class="friend-name">咕咕博士</text><text class="friend-role">陪你猜一猜</text></view><text class="round-arrow">→</text></view>
-      </view>
+    <view wx:else class="word-grid">
+      <button wx:for="{{words}}" wx:key="word" class="card" bindtap="playWord" data-word="{{item.word}}">
+        <image class="sound" src="/images/sound.svg" />
+        <view class="art">{{item.art}}</view><view class="english">{{item.word}}</view>{{item.meaning}}
+      </button>
     </view>
+  </view>
 
-    <view class="parent-banner">
-      <text class="parent-icon">🌱</text>
-      <view class="parent-copy"><text class="parent-title">给家长的小提示</text><text class="parent-desc">陪孩子一起读出今天的 3 个单词，学习会更有趣。</text></view>
-      <button class="parent-link" bindtap="openParentReport">查看学习报告 <text>→</text></button>
+  <view wx:else>
+    <view class="heading">我的小岛</view>
+    <view class="panel">
+      <image class="avatar" src="/images/guga.svg" />
+      <view class="title">小岛民</view>
+      <view class="stats">
+        <view><view class="count">{{streak}} 天</view>连续学习</view>
+        <view><view class="count">{{completed.length}} 课</view>学完课程</view>
+        <view><view class="count">{{stars}} 颗</view>我的星星</view>
+      </view>
+      <button class="primary" bindtap="openParentReport">家长报告</button>
+    </view>
+    <view class="friends-title">岛上的好朋友</view>
+    <view class="friends">
+      <button class="card" bindtap="onFriendTap" data-message="兔兔老师说：今天读一个小故事吧！"><view>🐰</view>兔兔老师</button>
+      <button class="card" bindtap="onFriendTap" data-message="多多教练说：Stand up, clap your hands!"><view>🐬</view>多多教练</button>
+      <button class="card" bindtap="onFriendTap" data-message="咕咕博士说：你一定能答对！"><view>🦉</view>咕咕博士</button>
     </view>
   </view>
 
   <view class="bottom-nav">
-    <button class="nav-item {{navActive === 'home' ? 'active' : ''}}" data-view="home" bindtap="onNavTap"><text class="nav-icon">⌂</text><text>首页</text></button>
-    <button class="nav-item {{navActive === 'map' ? 'active' : ''}}" data-view="map" bindtap="onNavTap"><text class="nav-icon">🗺</text><text>学习地图</text></button>
-    <button class="nav-item nav-play" data-view="practice" bindtap="onNavTap"><text class="play-icon">▶</text><text>开始练习</text></button>
-    <button class="nav-item {{navActive === 'review' ? 'active' : ''}}" data-view="review" bindtap="onNavTap"><text class="nav-icon">↻</text><text>复习</text></button>
-    <button class="nav-item {{navActive === 'parent' ? 'active' : ''}}" data-view="parent" bindtap="onNavTap"><text class="nav-icon">♡</text><text>家长中心</text></button>
+    <button wx:for="{{nav}}" wx:key="id" class="nav-item {{navActive === item.id ? 'active' : ''}}" data-view="{{item.id}}" bindtap="onNavTap">
+      <image src="/images/{{item.id}}.svg" />{{item.label}}
+    </button>
   </view>
 
-  <view wx:if="{{toastVisible}}" class="toast">{{toastText}}</view>
-
-  <view wx:if="{{modalVisible}}" class="modal-backdrop" catchtap="closeModal">
+  <view wx:if="{{lesson || reportVisible}}" class="backdrop" bindtap="closeModal" catchtouchmove="noop">
     <view class="modal" catchtap="noop">
-      <button class="modal-close" bindtap="closeModal">×</button>
-      <text class="modal-icon">{{modalIcon}}</text>
-      <text class="modal-title">{{modalTitle}}</text>
-      <text class="modal-message">{{modalMessage}}</text>
-      <view class="report-grid">
-        <view wx:for="{{modalStats}}" wx:key="label" class="report-box"><text class="report-value">{{item.value}}</text><text class="report-label">{{item.label}}</text></view>
-      </view>
+      <button class="close" aria-label="关闭" bindtap="closeModal">×</button>
+      <block wx:if="{{lesson}}">
+        <view class="title">{{lesson.title}}</view>
+        <view class="word-stage">
+          <view class="count">{{wordIndex + 1}} / {{lesson.words.length}}</view>
+          <view class="art">{{lesson.words[wordIndex].art}}</view>
+          <view class="lesson-title">{{lesson.words[wordIndex].word}}</view>
+          {{lesson.words[wordIndex].meaning}}
+        </view>
+        <view class="controls">
+          <button disabled="{{wordIndex === 0}}" data-step="-1" bindtap="changeWord" aria-label="上一页">←</button>
+          <button class="primary" data-word="{{lesson.words[wordIndex].word}}" bindtap="playWord"><image src="/images/sound.svg" />听单词</button>
+          <button data-step="1" bindtap="changeWord">{{wordIndex === lesson.words.length - 1 ? '完成' : '→'}}</button>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="title">学习报告</view>
+        <view class="stats">
+          <view><view class="count">{{streak}} 天</view>连续学习</view>
+          <view><view class="count">{{words.length}} 个</view>已学单词</view>
+          <view><view class="count">{{accuracy}}</view>正确率</view>
+        </view>
+        <view class="hint">陪孩子一起读一读今天的 3 个单词吧！</view>
+      </block>
     </view>
   </view>
 </view>

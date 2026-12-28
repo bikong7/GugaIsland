@@ -2,221 +2,103 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f4fbf7" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#fffdf7" />
     <title>咕嘎英语岛｜一年级英语启蒙</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="icon" href="miniprogram/images/guga.svg" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <header class="topbar">
-        <a class="brand" href="#home" aria-label="咕嘎英语岛首页">
-          <span class="brand-mark">咕</span>
-          <span class="brand-copy">
-            <strong>咕嘎英语岛</strong>
-            <small>GUGA ENGLISH ISLAND</small>
-          </span>
-        </a>
-        <div class="top-actions">
-          <button class="streak-pill" id="streakButton" type="button" title="今日学习记录">
-            <span>🔥</span><b id="streakCount">3</b><span class="streak-label">天连续学习</span>
-          </button>
-          <button class="avatar-button" id="avatarButton" type="button" aria-label="打开我的小岛档案">🐨</button>
+    <header>
+      <div class="bar wrap">
+        <a class="brand" href="#home"><img src="miniprogram/images/guga.svg" alt="" />咕嘎英语岛</a>
+        <nav aria-label="主要导航">
+          <a href="#home"><img src="miniprogram/images/home.svg" alt="" />首页</a>
+          <a href="#courses"><img src="miniprogram/images/courses.svg" alt="" />课程</a>
+          <a href="#practice"><img src="miniprogram/images/practice.svg" alt="" />练习</a>
+          <a href="#me"><img src="miniprogram/images/me.svg" alt="" />我的</a>
+        </nav>
+        <div class="totals">
+          <button id="streakButton" aria-label="连续学习天数"><img src="miniprogram/images/fire.svg" alt="" /><span id="streakCount"></span>天</button>
+          <a href="#me" aria-label="查看我的星星"><img src="miniprogram/images/star.svg" alt="" /><span id="starCount"></span></a>
         </div>
-      </header>
-
-      <main id="home" class="main-content">
-        <section class="hero-section">
-          <div class="hero-copy">
-            <div class="eyebrow"><span class="sparkle">✦</span> 今天也来岛上玩英语吧</div>
-            <h1>你好呀，<span id="profileName">小岛民</span>！<br /><span>准备好出发了吗？</span></h1>
-            <p>每天 10 分钟，听一听、说一说，<br />英语小伙伴会越来越多。</p>
-            <button class="primary-button hero-button" id="continueButton" type="button">
-              <span>继续学习</span><span class="button-arrow">→</span>
-            </button>
-          </div>
-          <div class="hero-scene" aria-label="咕嘎和小岛学习场景" role="img">
-            <div class="sun-glow"></div>
-            <div class="cloud cloud-one"></div>
-            <div class="cloud cloud-two"></div>
-            <div class="island-shape"></div>
-            <div class="wave wave-one"></div>
-            <div class="wave wave-two"></div>
-            <div class="hero-koala">🐨</div>
-            <div class="speech-bubble">Let’s go!</div>
-            <div class="hero-butterfly">🦋</div>
-            <div class="hero-flower flower-a">🌼</div>
-            <div class="hero-flower flower-b">🌷</div>
-            <div class="hero-shell shell-a">🐚</div>
-            <div class="hero-shell shell-b">🪸</div>
-          </div>
-        </section>
-
-        <section class="daily-section" aria-labelledby="dailyTitle">
-          <div class="daily-card">
-            <div class="daily-main">
-              <span class="section-kicker">TODAY'S MINI GOAL</span>
-              <h2 id="dailyTitle">今天的小目标</h2>
-              <p><b id="dailyProgressText">1 / 3</b> 个练习已完成，继续加油！</p>
-              <div class="progress-track" aria-label="今日学习进度"><span id="dailyProgressFill"></span></div>
-              <div class="daily-tags"><span>听一听</span><span>说一说</span><span>玩一玩</span></div>
-            </div>
-            <div class="daily-reward">
-              <span class="reward-orbit">⭐</span>
-              <div><b id="starCount">4</b><small>颗小星星</small></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="level-section" aria-labelledby="levelTitle">
-          <div class="level-panel">
-            <div class="level-copy">
-              <span class="section-kicker">CHOOSE YOUR LEVEL</span>
-              <h2 id="levelTitle">选择学习等级</h2>
-              <p id="levelDescription">从生活词汇开始，先听懂、再开口。</p>
-            </div>
-            <div class="level-switch" role="group" aria-label="选择学习等级">
-              <button class="level-option active" type="button" data-level="starter">
-                <span class="level-emoji">🌱</span>
-                <span><b>入门级</b><small>STARTER</small></span>
-                <span class="level-check">✓</span>
-              </button>
-              <button class="level-option" type="button" data-level="beginner">
-                <span class="level-emoji">🚀</span>
-                <span><b>初级</b><small>BEGINNER</small></span>
-                <span class="level-check">✓</span>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <section class="section-block journey-section" aria-labelledby="journeyTitle">
-          <div class="section-heading">
-            <div>
-              <span class="section-kicker">MY JOURNEY</span>
-              <h2 id="journeyTitle">我的学习旅程</h2>
-            </div>
-            <button class="text-button" type="button" id="allLessonsButton">查看全部 <span>→</span></button>
-          </div>
-          <div class="lesson-grid" id="lessonGrid"></div>
-        </section>
-
-        <section class="section-block practice-section" aria-labelledby="practiceTitle">
-          <div class="section-heading">
-            <div>
-              <span class="section-kicker">QUICK PRACTICE</span>
-              <h2 id="practiceTitle">小小练习场</h2>
-            </div>
-            <div class="practice-progress" id="practiceProgress">1 / 3</div>
-          </div>
-          <div class="practice-card" id="practiceCard"></div>
-          <div class="mouth-lab" id="mouthLab" aria-labelledby="mouthLabTitle">
-            <div class="mouth-lab-heading">
-              <div>
-                <span class="section-kicker">PRONUNCIATION MIRROR</span>
-                <h3 id="mouthLabTitle">发音小镜子</h3>
-                <p>点一个声音，看看嘴巴和舌头怎么动，再跟着例词读一读。</p>
-              </div>
-              <span class="mouth-live"><i></i>口型演示</span>
-            </div>
-            <div class="mouth-lab-body">
-              <div class="mouth-stage" aria-hidden="true">
-                <span class="mouth-cheek cheek-left"></span>
-                <span class="mouth-cheek cheek-right"></span>
-                <span class="mouth-eye eye-left"></span>
-                <span class="mouth-eye eye-right"></span>
-                <div class="mouth-graphic shape-open" id="mouthGraphic">
-                  <span class="mouth-opening"></span>
-                  <span class="mouth-teeth"></span>
-                  <span class="mouth-tongue"></span>
-                </div>
-                <span class="air-line air-line-one"></span>
-                <span class="air-line air-line-two"></span>
-              </div>
-              <div class="mouth-info">
-                <div class="mouth-sound-row">
-                  <b id="mouthSound">/æ/</b>
-                  <span id="mouthLabel">大开口</span>
-                </div>
-                <p id="mouthHint">嘴巴张开，舌头放低，声音从口腔中间出来。</p>
-                <div class="mouth-example">
-                  <span>例词</span>
-                  <button id="mouthWordButton" type="button" aria-label="播放例词">
-                    <span id="mouthWordLabel">cat</span><span class="mouth-word-speaker">🔊</span>
-                  </button>
-                  <small id="mouthWordMeaning">小猫</small>
-                </div>
-              </div>
-            </div>
-            <div class="mouth-tabs" id="mouthTabs" role="group" aria-label="选择发音口型">
-              <button type="button" class="mouth-tab active" data-mouth="open"><b>/æ/</b><span>大开口</span></button>
-              <button type="button" class="mouth-tab" data-mouth="smile"><b>/iː/</b><span>笑口音</span></button>
-              <button type="button" class="mouth-tab" data-mouth="round"><b>/uː/</b><span>圆嘴音</span></button>
-              <button type="button" class="mouth-tab" data-mouth="tongue"><b>/θ/</b><span>咬舌音</span></button>
-              <button type="button" class="mouth-tab" data-mouth="lip"><b>/p/</b><span>双唇音</span></button>
-            </div>
-          </div>
-        </section>
-
-        <section class="section-block island-section" aria-labelledby="islandTitle">
-          <div class="section-heading">
-            <div>
-              <span class="section-kicker">ISLAND FRIENDS</span>
-              <h2 id="islandTitle">岛上的好朋友</h2>
-            </div>
-            <button class="text-button" type="button" id="friendButton">去看看 <span>→</span></button>
-          </div>
-          <div class="friend-row">
-            <article class="friend-card friend-card-yellow">
-              <div class="friend-illustration">🐰</div>
-              <div><strong>兔兔老师</strong><span>陪你读绘本</span></div>
-              <button type="button" class="round-arrow" data-message="兔兔老师说：今天读一个小故事！">→</button>
-            </article>
-            <article class="friend-card friend-card-blue">
-              <div class="friend-illustration">🐬</div>
-              <div><strong>多多教练</strong><span>陪你做动作</span></div>
-              <button type="button" class="round-arrow" data-message="多多教练说：Stand up, clap your hands!">→</button>
-            </article>
-            <article class="friend-card friend-card-pink">
-              <div class="friend-illustration">🦉</div>
-              <div><strong>咕咕博士</strong><span>陪你猜一猜</span></div>
-              <button type="button" class="round-arrow" data-message="咕咕博士说：你一定能答对！">→</button>
-            </article>
-          </div>
-        </section>
-
-        <section class="parent-banner" id="parentBanner">
-          <div class="parent-icon">🌱</div>
-          <div>
-            <strong>给家长的小提示</strong>
-            <p>陪孩子一起读出今天的 3 个单词，学习会更有趣。</p>
-          </div>
-          <button class="parent-link" id="parentLink" type="button">查看学习报告 <span>→</span></button>
-        </section>
-      </main>
-
-      <nav class="bottom-nav" aria-label="主要导航">
-        <button class="nav-item active" type="button" data-view="home"><span class="nav-icon">⌂</span><span>首页</span></button>
-        <button class="nav-item" type="button" data-view="map"><span class="nav-icon">🗺</span><span>学习地图</span></button>
-        <button class="nav-item nav-play" type="button" data-view="practice"><span class="play-icon">▶</span><span>开始练习</span></button>
-        <button class="nav-item" type="button" data-view="review"><span class="nav-icon">↻</span><span>复习</span></button>
-        <button class="nav-item" type="button" data-view="parent"><span class="nav-icon">♡</span><span>家长中心</span></button>
-      </nav>
-    </div>
-
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <div class="modal-backdrop" id="modalBackdrop" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <button class="modal-close" id="modalClose" type="button" aria-label="关闭">×</button>
-        <div class="modal-icon" id="modalIcon">🌟</div>
-        <h2 id="modalTitle">家长中心</h2>
-        <div id="modalContent"></div>
       </div>
-    </div>
+    </header>
 
-    <script src="app.js?v=2"></script>
+    <main class="wrap">
+      <section data-page="home" hidden>
+        <div class="heading">
+          <h1 class="greeting">你好，<span id="profileName"></span>！<img src="miniprogram/images/rays.svg" alt="" /></h1>
+          <a class="daily" href="#practice">今日练习<span class="track"><i id="dailyProgressFill"></i></span><b id="dailyProgressText"></b></a>
+        </div>
+        <div class="hero">
+          <img class="island" src="miniprogram/images/island.svg" alt="" />
+          <span class="bubble" lang="en">Hello!</span>
+          <div class="lesson-copy">
+            <div class="lesson-number"><img src="miniprogram/images/courses.svg" alt="" /><span id="lessonNumber"></span></div>
+            <h2 lang="en" id="lessonTitle"></h2>
+            <p id="lessonSubtitle"></p>
+            <button id="continueButton" class="primary"><i class="play"></i><span id="continueLabel">继续学习</span></button>
+          </div>
+        </div>
+        <div class="activities">
+          <a class="listen" href="#practice">听一听<img class="activity-art" src="miniprogram/images/listen.svg" alt="" /></a>
+          <a class="say" href="#say">跟我读<img class="activity-art" src="miniprogram/images/say.svg" alt="" /></a>
+          <a class="review" href="#review">复习单词<img class="activity-art" src="miniprogram/images/review.svg" alt="" /></a>
+        </div>
+      </section>
+
+      <section data-page="courses" hidden>
+        <div class="heading">
+          <h1>我的课程</h1>
+          <div class="switch" role="group" aria-label="学习等级">
+            <button data-level="starter">入门级</button>
+            <button data-level="beginner">初级</button>
+          </div>
+        </div>
+        <div class="lesson-grid" id="lessonGrid"></div>
+      </section>
+
+      <section data-page="practice" hidden>
+        <div class="heading">
+          <h1>练一练</h1>
+          <div class="switch" aria-label="选择练习">
+            <a href="#practice">听一听</a><a href="#say">跟我读</a><a href="#review">复习单词</a>
+          </div>
+        </div>
+        <div id="practiceCard" class="panel" hidden></div>
+        <div id="mouthLab" class="panel" hidden>
+          <h2><span id="mouthLabel"></span> <span id="mouthSound"></span></h2>
+          <p id="mouthHint"></p>
+          <button class="primary" id="mouthWordButton"><img src="miniprogram/images/sound.svg" alt="播放" /><span lang="en" id="mouthWordLabel"></span><span id="mouthWordMeaning"></span></button>
+          <div class="mouth-tabs" role="group" aria-label="选择发音"></div>
+        </div>
+        <div id="reviewGrid" class="word-grid" hidden></div>
+      </section>
+
+      <section data-page="me" hidden>
+        <div class="heading"><h1>我的小岛</h1><button id="avatarButton" class="text-button">修改档案</button></div>
+        <div class="panel">
+          <div id="profileAvatar"></div><h2 id="myName"></h2>
+          <div class="report-grid" id="myStats"></div>
+          <button class="primary" id="parentLink">家长报告</button>
+        </div>
+        <h2 class="friends-title">岛上的好朋友</h2>
+        <div class="friends">
+          <button data-message="兔兔老师说：今天读一个小故事吧！"><span>🐰</span>兔兔老师</button>
+          <button data-message="多多教练说：Stand up, clap your hands!"><span>🐬</span>多多教练</button>
+          <button data-message="咕咕博士说：你一定能答对！"><span>🦉</span>咕咕博士</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog aria-labelledby="modalTitle">
+      <button id="modalClose" aria-label="关闭">×</button>
+      <h2 id="modalTitle"></h2>
+      <div id="modalContent"></div>
+      <div id="modalToast" class="toast" role="status"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="app.js"></script>
   </body>
 </html>

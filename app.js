@@ -4,7 +4,7 @@ const levelCatalog = {
     english: "STARTER",
     description: "从生活词汇开始，先听懂、再开口。",
     lessons: [
-      { id: 1, title: "Hello! 你好", subtitle: "打个招呼吧", badge: "故事", fun: "和咕嘎一起认识新朋友", reward: 2, storyId: "story-starter-hello", art: "👋", done: true, locked: false, words: [{ word: "hello", meaning: "你好", art: "👋" }, { word: "hi", meaning: "嗨", art: "😊" }, { word: "bye", meaning: "再见", art: "🙋" }] },
+      { id: 1, title: "Hello!", subtitle: "打个招呼吧", badge: "故事", fun: "和咕嘎一起认识新朋友", reward: 2, storyId: "story-starter-hello", art: "👋", done: true, locked: false, words: [{ word: "hello", meaning: "你好", art: "👋" }, { word: "hi", meaning: "嗨", art: "😊" }, { word: "bye", meaning: "再见", art: "🙋" }] },
       { id: 2, title: "My Family", subtitle: "我的家人", badge: "找一找", fun: "去咕嘎的家里找家人", reward: 2, storyId: "story-starter-family", art: "🏡", done: false, locked: false, words: [{ word: "mom", meaning: "妈妈", art: "👩" }, { word: "dad", meaning: "爸爸", art: "👨" }, { word: "baby", meaning: "宝宝", art: "👶" }] },
       { id: 3, title: "Colors", subtitle: "缤纷颜色", badge: "涂一涂", fun: "给小岛画上漂亮的颜色", reward: 2, storyId: "story-starter-colors", art: "🎨", done: false, locked: false, words: [{ word: "red", meaning: "红色", art: "🔴" }, { word: "blue", meaning: "蓝色", art: "🔵" }, { word: "yellow", meaning: "黄色", art: "🟡" }] },
       { id: 4, title: "Animals", subtitle: "动物朋友", badge: "猜一猜", fun: "听声音猜猜谁藏在树后面", reward: 3, storyId: "story-starter-animals", art: "🐯", done: false, locked: false, words: [{ word: "cat", meaning: "小猫", art: "🐱" }, { word: "dog", meaning: "小狗", art: "🐶" }, { word: "bird", meaning: "小鸟", art: "🐦" }] },
@@ -48,11 +48,11 @@ const levelCatalog = {
 };
 
 const mouthShapes = [
-  { id: "open", symbol: "/æ/", label: "大开口", word: "cat", meaning: "小猫", hint: "嘴巴张开，舌头放低，声音从口腔中间出来。" },
-  { id: "smile", symbol: "/iː/", label: "笑口音", word: "see", meaning: "看见", hint: "嘴角向两边拉，舌头靠前，声音细长。" },
-  { id: "round", symbol: "/uː/", label: "圆嘴音", word: "food", meaning: "食物", hint: "嘴唇收圆并向前伸，声音从圆圆的小口出来。" },
-  { id: "tongue", symbol: "/θ/", label: "咬舌音", word: "three", meaning: "三", hint: "舌尖轻轻放在上下牙之间，再把气流送出来。" },
-  { id: "lip", symbol: "/p/", label: "双唇音", word: "apple", meaning: "苹果", hint: "双唇先闭合，憋住一点气，再轻轻弹开。" }
+  { id: "open", symbol: "/æ/", label: "张嘴", word: "cat", meaning: "小猫", hint: "张大嘴，舌头放低。" },
+  { id: "smile", symbol: "/iː/", label: "微笑", word: "see", meaning: "看见", hint: "笑一笑，把声音拉长。" },
+  { id: "round", symbol: "/uː/", label: "圆嘴", word: "food", meaning: "食物", hint: "嘴巴噘起来，像吹泡泡。" },
+  { id: "tongue", symbol: "/θ/", label: "伸舌", word: "three", meaning: "三", hint: "舌尖放在上下牙之间，轻轻吹气。" },
+  { id: "lip", symbol: "/p/", label: "闭唇", word: "apple", meaning: "苹果", hint: "先闭嘴，再轻轻弹开嘴唇。" }
 ];
 
 const mouthShapeByWord = {
@@ -144,16 +144,13 @@ function getMouthShape(id) {
 
 function setMouthShape(id) {
   const shape = getMouthShape(id);
-  const graphic = $("#mouthGraphic");
-  if (!graphic) return;
-  graphic.className = `mouth-graphic shape-${shape.id}`;
   $("#mouthSound").textContent = shape.symbol;
   $("#mouthLabel").textContent = shape.label;
   $("#mouthHint").textContent = shape.hint;
   $("#mouthWordLabel").textContent = shape.word;
   $("#mouthWordMeaning").textContent = shape.meaning;
   document.querySelectorAll(".mouth-tab").forEach((button) => {
-    button.classList.toggle("active", button.dataset.mouth === shape.id);
+    button.setAttribute("aria-pressed", button.dataset.mouth === shape.id);
   });
 }
 
@@ -162,98 +159,98 @@ function setMouthShapeForWord(word) {
 }
 
 function initMouthLab() {
+  $(".mouth-tabs").innerHTML = mouthShapes.map((shape) =>
+    `<button class="mouth-tab" data-mouth="${shape.id}">${shape.label}</button>`
+  ).join("");
   document.querySelectorAll(".mouth-tab").forEach((button) => {
     button.addEventListener("click", () => {
       setMouthShape(button.dataset.mouth);
-      const shape = getMouthShape(button.dataset.mouth);
-      speak(shape.word);
-      showToast(`跟着口型读：${shape.word}`);
+      speak(getMouthShape(button.dataset.mouth).word);
     });
   });
-  $("#mouthWordButton").addEventListener("click", () => {
-    const active = document.querySelector(".mouth-tab.active");
-    const shape = getMouthShape(active?.dataset.mouth);
-    speak(shape.word);
-    showToast(`跟着口型读：${shape.word}`);
-  });
+  $("#mouthWordButton").addEventListener("click", () => speak($("#mouthWordLabel").textContent));
   setMouthShape("open");
 }
 
-function renderLevelPicker() {
-  const level = getCurrentLevel();
-  $("#levelDescription").textContent = level.description;
-  document.querySelectorAll(".level-option").forEach((button) => {
-    button.classList.toggle("active", button.dataset.level === state.level);
-  });
+function currentLesson() {
+  const lessons = getCurrentLevel().lessons;
+  return lessons.find((lesson) => !lesson.done) || lessons[0];
 }
 
 function renderLessons() {
+  const current = currentLesson();
+  $("#lessonNumber").textContent = `第 ${current.id} 课`;
+  $("#lessonTitle").textContent = current.title;
+  $("#lessonSubtitle").textContent = current.subtitle;
+  $("#continueLabel").textContent = current.done ? "再学一次" : "继续学习";
+  document.querySelectorAll("[data-level]").forEach((button) => {
+    button.setAttribute("aria-pressed", button.dataset.level === state.level);
+  });
   const lessons = getCurrentLevel().lessons;
   $("#lessonGrid").innerHTML = lessons.map((lesson) => `
-    <article class="lesson-card ${lesson.done ? "completed" : ""} ${lesson.locked ? "locked" : ""}" data-lesson="${lesson.id}">
-      <span class="lesson-number">LESSON 0${lesson.id}</span>
-      <span class="lesson-status">${lesson.locked ? "🔒" : lesson.done ? "✓" : "→"}</span>
-      <span class="lesson-badge">${lesson.badge}</span>
-      <h3>${lesson.title}</h3>
-      <p>${lesson.subtitle}</p>
-      <span class="lesson-art">${lesson.art}</span>
-    </article>
+    <button class="lesson-card ${lesson.locked ? "locked" : ""}" data-lesson="${lesson.id}">
+      <span class="lesson-meta">第${lesson.id}课<b aria-label="${lesson.done ? "已学完" : lesson.locked ? "未解锁" : ""}">${lesson.done ? "✓" : lesson.locked ? "🔒" : ""}</b></span>
+      <span class="art">${lesson.art}</span><b lang="en">${lesson.title}</b>${lesson.subtitle}
+    </button>
   `).join("");
-
   document.querySelectorAll(".lesson-card").forEach((card) => {
     card.addEventListener("click", () => {
-      const lesson = getCurrentLevel().lessons.find((item) => item.id === Number(card.dataset.lesson));
+      const lesson = lessons.find((item) => item.id === Number(card.dataset.lesson));
       if (lesson.locked) {
-        showToast("完成前面的课程，就可以解锁动物朋友啦！");
+        showToast(`先学完第 ${lesson.id - 1} 课吧！`);
         return;
       }
       openLessonModal(lesson);
     });
+  });
+
+  const words = lessons.filter((lesson) => lesson.done).flatMap((lesson) => lesson.words);
+  $("#reviewGrid").innerHTML = words.map((item) => `
+    <button class="word-card" data-word="${item.word}"><img src="miniprogram/images/sound.svg" alt="播放" />
+      <span class="art">${item.art}</span><b lang="en">${item.word}</b>${item.meaning}
+    </button>
+  `).join("");
+  document.querySelectorAll(".word-card").forEach((button) => {
+    button.addEventListener("click", () => speak(button.dataset.word));
   });
 }
 
 function renderDailyProgress() {
   const completed = Math.min(3, state.practiceCompleted);
   $("#dailyProgressText").textContent = `${completed} / 3`;
-  $("#dailyProgressFill").style.width = `${Math.round((completed / 3) * 100)}%`;
+  $("#dailyProgressFill").style.width = `${completed / 3 * 100}%`;
   $("#starCount").textContent = state.stars;
+  $("#myStats").innerHTML = `
+    <div><b>${state.streak} 天</b>连续学习</div>
+    <div><b>${state.completedLessons.length} 课</b>学完课程</div>
+    <div><b>${state.stars} 颗</b>我的星星</div>`;
 }
 
+let nextQuestionTimer;
 function selectLevel(level) {
-  if (!levelCatalog[level]) return;
-  if (state.level === level) {
-    showToast(`当前已经是${getCurrentLevel().name}啦！`);
-    return;
-  }
+  if (state.level === level) return;
+  clearTimeout(nextQuestionTimer);
   state.level = level;
   state.practiceIndex = 0;
-  state.hasAnswered = false;
   Object.assign(state, readLevelProgress(level));
   localStorage.setItem("guga-level", level);
   refreshLessonLocks(level);
-  renderLevelPicker();
   renderLessons();
   renderPractice();
   renderDailyProgress();
-  showToast(`已切换到${getCurrentLevel().name}，开始新的学习旅程吧！`);
 }
 
 function renderPractice() {
   const questions = getCurrentLevel().questions;
   const item = questions[state.practiceIndex];
   state.hasAnswered = false;
-  setMouthShapeForWord(item.answer);
-  $("#practiceProgress").textContent = `${state.practiceIndex + 1} / ${questions.length}`;
   $("#practiceCard").innerHTML = `
-    <div class="practice-question">
-      <span class="question-type">听音选图片</span>
-      <h3>${item.prompt}<br /><span style="color:#79a493;font-weight:500;font-size:.82em">${item.chinese}</span></h3>
-      <button class="speak-button" id="speakQuestion" type="button"><span class="speaker">🔊</span> 播放声音</button>
-    </div>
+    <p id="practiceProgress">${state.practiceIndex + 1} / ${questions.length}</p>
+    <h2>${item.chinese}</h2>
+    <button class="primary" id="speakQuestion"><img src="miniprogram/images/sound.svg" alt="" />听单词</button>
     <div class="practice-options">
-      ${item.options.map((option) => `<button class="option-button" type="button" data-answer="${option.label}"><span class="option-art">${option.art}</span><span>${option.label}</span></button>`).join("")}
-    </div>
-  `;
+      ${item.options.map((option) => `<button class="option-button" data-answer="${option.label}"><span class="art">${option.art}</span><b lang="en">${option.label}</b></button>`).join("")}
+    </div>`;
   $("#speakQuestion").addEventListener("click", () => {
     setMouthShapeForWord(item.answer);
     speak(item.answer);
@@ -261,130 +258,83 @@ function renderPractice() {
   document.querySelectorAll(".option-button").forEach((button) => {
     button.addEventListener("click", () => answerQuestion(button, item));
   });
-  renderDailyProgress();
 }
 
 function answerQuestion(button, item) {
   if (state.hasAnswered) return;
   state.attempts += 1;
-  saveLevelProgress();
   if (button.dataset.answer === item.answer) {
     state.hasAnswered = true;
     state.correctCount += 1;
     state.practiceCompleted = Math.min(3, state.practiceCompleted + 1);
     state.stars += 1;
-    saveLevelProgress();
     button.classList.add("correct");
     setMouthShapeForWord(item.answer);
     speak(item.answer);
-    showToast("答对啦！你真是英语小能手 ⭐");
+    showToast("答对啦！得到 1 颗星！");
     renderDailyProgress();
-    setTimeout(() => {
+    nextQuestionTimer = setTimeout(() => {
       state.practiceIndex = (state.practiceIndex + 1) % getCurrentLevel().questions.length;
       renderPractice();
-    }, 850);
+    }, 1000);
   } else {
     button.classList.add("wrong");
-    showToast("再听一遍，想一想它的声音～");
-    setTimeout(() => button.classList.remove("wrong"), 450);
+    showToast("再听一次吧！");
+    setTimeout(() => button.classList.remove("wrong"), 500);
   }
+  saveLevelProgress();
 }
 
-function buildStoryPages(lesson) {
-  return [
-    { line: "Let's go!", translation: lesson.fun, art: lesson.art },
-    ...lesson.words.map((item) => ({ line: item.word, translation: item.meaning, art: item.art }))
-  ];
-}
-
-function renderStoryPage(lesson) {
-  const pages = buildStoryPages(lesson);
-  const page = pages[state.storyPage];
-  $("#storyCharacter").textContent = state.profile.avatar;
-  $("#storyProp").textContent = page.art;
-  $("#storyStep").textContent = `${state.storyPage + 1} / ${pages.length}`;
-  $("#storyCopy").textContent = page.line;
-  $("#storyTranslation").textContent = page.translation;
-  $("#storyPrev").disabled = state.storyPage === 0;
-  $("#storyNext").textContent = state.storyPage === pages.length - 1 ? "完成" : "→";
-}
-
-function playStory(lesson) {
-  if (state.storyPage === 0) {
-    playAudio(`audio/${lesson.storyId}.wav`, `${lesson.title} story`);
-    showToast("故事开始啦，听咕嘎说一说！");
-    return;
-  }
-  const word = lesson.words[state.storyPage - 1].word;
-  speak(word);
-  showToast(`跟着故事读：${word}`);
-}
-
+const dialog = $("dialog");
 function openLessonModal(lesson) {
-  const title = $("#modalTitle");
-  const icon = $("#modalIcon");
-  const content = $("#modalContent");
-  title.textContent = lesson.title;
-  icon.textContent = lesson.art;
-  content.innerHTML = `
-    <div class="lesson-meta">
-      <span>${lesson.badge}</span><b>完成可得 ${lesson.reward} 颗星</b>
-      <div class="lesson-feedback" role="status"></div>
-    </div>
-    <p class="lesson-modal-intro">${lesson.fun}。今天学会这 3 个小词语，跟着咕嘎一起说出来吧！</p>
-    <div class="story-stage" id="storyScene">
-      <div class="story-sky"><span class="story-sun">☀️</span><span class="story-cloud">☁️</span><span class="story-star">✦</span></div>
-      <span class="story-character" id="storyCharacter">🐨</span>
-      <span class="story-prop" id="storyProp">${lesson.art}</span>
-      <div class="story-caption"><small id="storyStep">1 / 4</small><b id="storyCopy">Let's go!</b><span id="storyTranslation">${lesson.fun}</span></div>
+  const pages = [{ word: "Let's go!", meaning: lesson.fun, art: lesson.art }, ...lesson.words];
+  $("#modalTitle").textContent = lesson.title;
+  $("#modalContent").innerHTML = `
+    <div class="story-stage" aria-live="polite">
+      <div id="storyProp"></div><b lang="en" id="storyCopy"></b><p id="storyTranslation"></p>
     </div>
     <div class="story-controls">
-      <button id="storyPrev" type="button" aria-label="上一页">←</button>
-      <button id="storyPlay" type="button">▶ 播放故事</button>
-      <button id="storyNext" type="button" aria-label="下一页">→</button>
+      <button id="storyPrev" aria-label="上一页">←</button>
+      <button class="primary" id="storyPlay"><img src="miniprogram/images/sound.svg" alt="" /><span></span></button>
+      <button id="storyNext"></button>
     </div>
-    <div class="word-grid">
-      ${lesson.words.map((item) => `
-        <button class="word-card" type="button" data-word="${item.word}">
-          <span class="word-art">${item.art}</span>
-          <b>${item.word}</b>
-          <small>${item.meaning}</small>
-          <span class="word-play">🔊</span>
-        </button>
-      `).join("")}
-    </div>
-    <button class="primary-button modal-start" id="lessonStartButton" type="button"><span>${lesson.done ? "再玩一次" : "完成这一课"}</span><span class="button-arrow">→</span></button>
-  `;
-  $("#modalBackdrop").hidden = false;
-  $(".modal").scrollTop = 0;
-  state.storyPage = 0;
-  renderStoryPage(lesson);
-  $("#storyPrev").addEventListener("click", () => {
-    if (state.storyPage > 0) {
-      state.storyPage -= 1;
-      renderStoryPage(lesson);
-    }
-  });
-  $("#storyNext").addEventListener("click", () => {
-    const lastPage = buildStoryPages(lesson).length - 1;
-    if (state.storyPage < lastPage) {
-      state.storyPage += 1;
-      renderStoryPage(lesson);
-    } else {
-      showToast("故事看完啦，去学一学词语吧 ⭐");
-    }
-  });
-  $("#storyPlay").addEventListener("click", () => playStory(lesson));
-  document.querySelectorAll(".word-card").forEach((card) => card.addEventListener("click", () => {
-    speak(card.dataset.word);
-    showToast(`跟着读：${card.dataset.word}`);
+    <div class="story-steps">${pages.map((page, i) => `<button>${i ? page.word : "故事"}</button>`).join("")}</div>`;
+  const steps = document.querySelectorAll(".story-steps button");
+  function showPage(index) {
+    stopAudio();
+    state.storyPage = index;
+    const page = pages[index];
+    $("#storyProp").textContent = page.art;
+    $("#storyCopy").textContent = page.word;
+    $("#storyTranslation").textContent = page.meaning;
+    $("#storyPrev").disabled = index === 0;
+    $("#storyPlay span").textContent = index ? "听单词" : "听故事";
+    const last = index === pages.length - 1;
+    $("#storyNext").textContent = last ? "完成" : "→";
+    $("#storyNext").setAttribute("aria-label", last ? "完成" : "下一页");
+    steps.forEach((step, i) => step.setAttribute("aria-pressed", i === index));
+  }
+  function playPage() {
+    if (state.storyPage) speak(pages[state.storyPage].word);
+    else playAudio(`audio/${lesson.storyId}.wav`, lesson.title);
+  }
+  steps.forEach((step, i) => step.addEventListener("click", () => {
+    showPage(i);
+    playPage();
   }));
-  $("#lessonStartButton").addEventListener("click", () => {
-    speak(lesson.words[0].word);
-    const earned = completeLesson(lesson);
-    closeModal();
-    showToast(earned ? `${lesson.title} 完成啦！获得 ${lesson.reward} 颗星 ⭐` : `再玩一次：${lesson.words[0].word} 🌱`);
+  $("#storyPrev").addEventListener("click", () => showPage(state.storyPage - 1));
+  $("#storyPlay").addEventListener("click", playPage);
+  $("#storyNext").addEventListener("click", () => {
+    if (state.storyPage < pages.length - 1) {
+      showPage(state.storyPage + 1);
+    } else {
+      const earned = completeLesson(lesson);
+      dialog.close();
+      showToast(earned ? `学完啦！得到 ${lesson.reward} 颗星！` : "复习完成！");
+    }
   });
+  showPage(0);
+  dialog.showModal();
 }
 
 function completeLesson(lesson) {
@@ -401,14 +351,20 @@ function completeLesson(lesson) {
 }
 
 let activeAudio = null;
+function stopAudio() {
+  activeAudio?.pause();
+  activeAudio = null;
+  window.speechSynthesis?.cancel();
+}
+
 function playAudio(path, fallbackText) {
-  if (activeAudio) {
-    activeAudio.pause();
-    activeAudio.currentTime = 0;
-  }
-  activeAudio = new Audio(path);
-  activeAudio.volume = .92;
-  activeAudio.play().catch(() => speakWithBrowser(fallbackText));
+  stopAudio();
+  const audio = new Audio(path);
+  activeAudio = audio;
+  audio.volume = .92;
+  audio.play().catch(() => {
+    if (activeAudio === audio) speakWithBrowser(fallbackText);
+  });
 }
 
 function speakWithBrowser(text) {
@@ -424,28 +380,29 @@ function speakWithBrowser(text) {
   window.speechSynthesis.speak(utterance);
 }
 
-function speak(text) {
-  const normalized = String(text).toLowerCase().replace(/[^a-z]/g, "");
-  if (normalized && /^[a-z]+$/.test(normalized)) {
-    playAudio(`audio/${normalized}.wav`, text);
-    return;
+function speak(word) {
+  if (word === "food" || word === "see") {
+    stopAudio();
+    speakWithBrowser(word);
+  } else {
+    playAudio(`audio/${word}.wav`, word);
   }
-  speakWithBrowser(text);
 }
 
 let toastTimer;
 function showToast(message) {
-  const toast = $("#modalBackdrop:not([hidden]) .lesson-feedback") || $("#toast");
-  $(".toast.show, .lesson-feedback.show")?.classList.remove("show");
+  const toast = dialog.open ? $("#modalToast") : $("#toast");
+  $(".toast.show")?.classList.remove("show");
   toast.textContent = message;
   toast.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 1600);
 }
 
 function updateProfileUI() {
   $("#profileName").textContent = state.profile.name;
-  $("#avatarButton").textContent = state.profile.avatar;
+  $("#myName").textContent = state.profile.name;
+  $("#profileAvatar").textContent = state.profile.avatar;
 }
 
 function exportLearningData() {
@@ -469,106 +426,76 @@ function exportLearningData() {
 }
 
 function openProfileModal() {
-  $("#modalTitle").textContent = "我的小岛档案";
-  $("#modalIcon").textContent = state.profile.avatar;
+  $("#modalTitle").textContent = "我的档案";
   $("#modalContent").innerHTML = `
-    <p class="profile-intro">给自己取一个喜欢的名字，咕嘎会记住你的学习旅程。</p>
-    <label class="profile-label" for="profileNameInput">小岛民昵称</label>
-    <input class="profile-input" id="profileNameInput" maxlength="8" />
-    <div class="avatar-picker" aria-label="选择学习伙伴">
-      ${["🐨", "🐰", "🐬", "🦉"].map((avatar) => `<button class="avatar-choice ${avatar === state.profile.avatar ? "selected" : ""}" type="button" data-avatar="${avatar}">${avatar}</button>`).join("")}
+    <label for="profileNameInput">我的名字</label>
+    <input id="profileNameInput" maxlength="8" />
+    <div class="avatar-picker" aria-label="选择头像">
+      ${["🐨", "🐰", "🐬", "🦉"].map((avatar) => `<button aria-pressed="${avatar === state.profile.avatar}" data-avatar="${avatar}">${avatar}</button>`).join("")}
     </div>
-    <button class="primary-button modal-start" id="saveProfileButton" type="button"><span>保存档案</span><span class="button-arrow">✓</span></button>
-    <button class="export-button" id="exportProfileButton" type="button">导出学习档案</button>
-    <small class="sync-note">当前保存在这台设备。接入云端账号后，可以继续实现跨设备同步。</small>
-  `;
-  $("#modalBackdrop").hidden = false;
+    <button class="primary" id="saveProfileButton">保存</button>`;
   $("#profileNameInput").value = state.profile.name;
   let selectedAvatar = state.profile.avatar;
-  document.querySelectorAll(".avatar-choice").forEach((button) => button.addEventListener("click", () => {
+  document.querySelectorAll("[data-avatar]").forEach((button) => button.addEventListener("click", () => {
     selectedAvatar = button.dataset.avatar;
-    document.querySelectorAll(".avatar-choice").forEach((item) => item.classList.toggle("selected", item === button));
-    $("#modalIcon").textContent = selectedAvatar;
+    document.querySelectorAll("[data-avatar]").forEach((item) => item.setAttribute("aria-pressed", item === button));
   }));
   $("#saveProfileButton").addEventListener("click", () => {
     const name = $("#profileNameInput").value.trim().slice(0, 8) || "小岛民";
     state.profile = { name, avatar: selectedAvatar };
     localStorage.setItem("guga-profile", JSON.stringify(state.profile));
     updateProfileUI();
-    closeModal();
-    showToast(`欢迎你，${name}！档案保存好了 🌱`);
+    dialog.close();
+    showToast("档案保存好了！");
   });
+  dialog.showModal();
+}
+
+function openParentReport() {
+  const accuracy = state.attempts ? Math.round(state.correctCount / state.attempts * 100) : 0;
+  $("#modalTitle").textContent = `${getCurrentLevel().name}学习报告`;
+  $("#modalContent").innerHTML = `
+    <div class="report-grid">
+      <div><b>${state.streak} 天</b>连续学习</div>
+      <div><b>${state.stars} 颗</b>我的星星</div>
+      <div><b>${accuracy}%</b>正确率</div>
+    </div>
+    <p>陪孩子一起读一读今天的 3 个单词吧！</p>
+    <button class="text-button" id="exportProfileButton">导出学习档案</button>`;
   $("#exportProfileButton").addEventListener("click", exportLearningData);
+  dialog.showModal();
 }
 
-function openModal(kind = "parent") {
-  const title = $("#modalTitle");
-  const icon = $("#modalIcon");
-  const content = $("#modalContent");
-  if (kind === "parent") {
-    title.textContent = `${getCurrentLevel().name}学习报告`;
-    icon.textContent = "🌱";
-    const accuracy = state.attempts ? Math.round((state.correctCount / state.attempts) * 100) : 0;
-    content.innerHTML = `
-      <p>小岛民这周来咕嘎英语岛学习得很认真，继续保持每天一点点哦！</p>
-      <div class="report-grid">
-        <div class="report-box"><b>${state.streak}</b><span>连续学习天数</span></div>
-        <div class="report-box"><b>${state.stars}</b><span>收集小星星</span></div>
-        <div class="report-box"><b>${accuracy}%</b><span>练习正确率</span></div>
-      </div>`;
-  } else {
-    const lessons = getCurrentLevel().lessons;
-    title.textContent = `${getCurrentLevel().name}学习地图`;
-    icon.textContent = "🗺️";
-    content.innerHTML = `<p>从第一个主题开始，一步一步解锁更多内容。每完成一个小任务，就能收集一颗星星。</p><div class="map-list">${lessons.map((lesson) => `<div class="map-row ${lesson.locked ? "map-row-locked" : ""}"><span class="map-row-art">${lesson.art}</span><span><b>${lesson.title}</b><small>${lesson.subtitle}</small></span><strong>${lesson.locked ? "🔒" : lesson.done ? "✓" : "→"}</strong></div>`).join("")}</div>`;
-  }
-  $("#modalBackdrop").hidden = false;
-}
-
-function closeModal() {
-  $("#modalBackdrop").hidden = true;
-  if (activeAudio) {
-    activeAudio.pause();
-    activeAudio.currentTime = 0;
-  }
-}
-
-function setActiveNav(view) {
-  document.querySelectorAll(".nav-item").forEach((button) => button.classList.toggle("active", button.dataset.view === view));
+function navigate() {
+  const route = location.hash.slice(1);
+  const page = ["say", "review"].includes(route) ? "practice" : ["courses", "practice", "me"].includes(route) ? route : "home";
+  dialog.close();
+  stopAudio();
+  $(".toast.show")?.classList.remove("show");
+  document.querySelectorAll("main > section").forEach((section) => section.hidden = section.dataset.page !== page);
+  document.querySelectorAll("nav a").forEach((link) => link.setAttribute("aria-current", link.hash === `#${page}` ? "page" : "false"));
+  document.querySelectorAll(".switch a").forEach((link) => link.setAttribute("aria-current", link.hash === location.hash ? "page" : "false"));
+  $("#practiceCard").hidden = route !== "practice";
+  $("#mouthLab").hidden = route !== "say";
+  $("#reviewGrid").hidden = route !== "review";
+  window.scrollTo(0, 0);
 }
 
 initMouthLab();
 renderLessons();
 renderPractice();
 renderDailyProgress();
-renderLevelPicker();
 updateProfileUI();
 $("#streakCount").textContent = state.streak;
+navigate();
 
-$("#continueButton").addEventListener("click", () => {
-  document.querySelector(".practice-section").scrollIntoView({ behavior: "smooth", block: "center" });
-  showToast("开始今天的听音练习吧！");
-});
-$("#allLessonsButton").addEventListener("click", () => openModal("map"));
-$("#friendButton").addEventListener("click", () => showToast("三位好朋友已经准备好啦！"));
-$("#parentLink").addEventListener("click", () => openModal("parent"));
+window.addEventListener("hashchange", navigate);
+$("#continueButton").addEventListener("click", () => openLessonModal(currentLesson()));
+$("#parentLink").addEventListener("click", openParentReport);
 $("#avatarButton").addEventListener("click", openProfileModal);
-$("#streakButton").addEventListener("click", () => showToast(`你已经连续学习 ${state.streak} 天啦，明天也见！`));
-$("#modalClose").addEventListener("click", closeModal);
-$("#modalBackdrop").addEventListener("click", (event) => { if (event.target.id === "modalBackdrop") closeModal(); });
-document.querySelectorAll(".round-arrow").forEach((button) => button.addEventListener("click", () => showToast(button.dataset.message)));
-document.querySelectorAll(".level-option").forEach((button) => button.addEventListener("click", () => selectLevel(button.dataset.level)));
-
-document.querySelectorAll(".nav-item").forEach((button) => {
-  button.addEventListener("click", () => {
-    const view = button.dataset.view;
-    setActiveNav(view);
-    if (view === "home") window.scrollTo({ top: 0, behavior: "smooth" });
-    if (view === "map") { document.querySelector(".journey-section").scrollIntoView({ behavior: "smooth", block: "start" }); showToast(`这是你的${getCurrentLevel().name}学习地图 🗺️`); }
-    if (view === "practice") { document.querySelector(".practice-section").scrollIntoView({ behavior: "smooth", block: "center" }); }
-    if (view === "review") { document.querySelector(".practice-section").scrollIntoView({ behavior: "smooth", block: "center" }); showToast("今天先复习一个小知识吧！"); }
-    if (view === "parent") openModal("parent");
-  });
-});
-
-document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeModal(); });
+$("#streakButton").addEventListener("click", () => showToast(`你已连续学习 ${state.streak} 天！`));
+$("#modalClose").addEventListener("click", () => dialog.close());
+dialog.addEventListener("close", stopAudio);
+dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+document.querySelectorAll("[data-message]").forEach((button) => button.addEventListener("click", () => showToast(button.dataset.message)));
+document.querySelectorAll("[data-level]").forEach((button) => button.addEventListener("click", () => selectLevel(button.dataset.level)));
