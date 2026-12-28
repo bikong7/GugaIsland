@@ -73,6 +73,35 @@
       </view>
     </view>
 
+    <view class="mouth-lab" aria-label="发音小镜子">
+      <view class="mouth-lab-heading">
+        <view>
+          <text class="section-kicker">PRONUNCIATION MIRROR</text>
+          <text class="mouth-title">发音小镜子</text>
+          <text class="mouth-description">点一个声音，看看嘴巴和舌头怎么动，再跟着例词读一读。</text>
+        </view>
+        <text class="mouth-live"><text class="mouth-live-dot"></text>口型演示</text>
+      </view>
+      <view class="mouth-lab-body">
+        <view class="mouth-stage">
+          <text class="mouth-cheek cheek-left"></text><text class="mouth-cheek cheek-right"></text>
+          <text class="mouth-eye eye-left"></text><text class="mouth-eye eye-right"></text>
+          <view class="mouth-graphic shape-{{mouthShape.id}}">
+            <text class="mouth-opening"></text><text class="mouth-teeth"></text><text class="mouth-tongue"></text>
+          </view>
+          <text class="air-line air-line-one"></text><text class="air-line air-line-two"></text>
+        </view>
+        <view class="mouth-info">
+          <view class="mouth-sound-row"><text class="mouth-sound">{{mouthShape.symbol}}</text><text class="mouth-label">{{mouthShape.label}}</text></view>
+          <text class="mouth-hint">{{mouthShape.hint}}</text>
+          <view class="mouth-example"><text>例词</text><button data-mouth="{{mouthShape.id}}" bindtap="playMouthWord">{{mouthShape.word}} <text>🔊</text></button><text>{{mouthShape.meaning}}</text></view>
+        </view>
+      </view>
+      <view class="mouth-tabs">
+        <button wx:for="{{mouthShapes}}" wx:key="id" class="mouth-tab {{mouthShape.id === item.id ? 'active' : ''}}" data-mouth="{{item.id}}" bindtap="playMouthWord"><text>{{item.symbol}}</text><text>{{item.label}}</text></button>
+      </view>
+    </view>
+
     <view class="section-block">
       <view class="section-heading">
         <view><text class="section-kicker">ISLAND FRIENDS</text><text class="section-title">岛上的好朋友</text></view>

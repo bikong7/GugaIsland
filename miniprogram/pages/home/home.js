@@ -41,11 +41,25 @@ const practiceQuestions = [
   }
 ];
 
+const mouthShapes = [
+  { id: 'open', symbol: '/æ/', label: '大开口', word: 'cat', meaning: '小猫', hint: '嘴巴张开，舌头放低，声音从口腔中间出来。' },
+  { id: 'smile', symbol: '/iː/', label: '笑口音', word: 'see', meaning: '看见', hint: '嘴角向两边拉，舌头靠前，声音细长。' },
+  { id: 'round', symbol: '/uː/', label: '圆嘴音', word: 'food', meaning: '食物', hint: '嘴唇收圆并向前伸，声音从圆圆的小口出来。' },
+  { id: 'tongue', symbol: '/θ/', label: '咬舌音', word: 'three', meaning: '三', hint: '舌尖轻轻放在上下牙之间，再把气流送出来。' },
+  { id: 'lip', symbol: '/p/', label: '双唇音', word: 'apple', meaning: '苹果', hint: '双唇先闭合，憋住一点气，再轻轻弹开。' }
+];
+
+const mouthShapeByWord = {
+  cat: 'open', blue: 'round', mom: 'round', dog: 'open', bird: 'smile', red: 'open', yellow: 'smile',
+  hello: 'open', hi: 'smile', bye: 'lip', three: 'tongue', apple: 'open'
+};
+
 Page({
   data: {
     streak: 3,
     lessons: baseLessons,
     questions: practiceQuestions,
+    mouthShapes,
     practiceIndex: 0,
     selectedAnswer: '',
     navActive: 'home',
@@ -55,7 +69,8 @@ Page({
     modalMessage: '',
     modalStats: [],
     toastVisible: false,
-    toastText: ''
+    toastText: '',
+    mouthShape: mouthShapes[0]
   },
 
   onLoad() {
@@ -122,6 +137,7 @@ Page({
   playWord(event) {
     const word = event.currentTarget.dataset.word || this.data.questions[this.data.practiceIndex].answer;
     const question = this.data.questions[this.data.practiceIndex];
+    this.setMouthForWord(word);
     if (question.audio) {
       const audio = wx.createInnerAudioContext();
       audio.src = question.audio;
@@ -133,10 +149,33 @@ Page({
     this.showToast(`请跟着读：${word}`);
   },
 
+  setMouthForWord(word) {
+    const shapeId = mouthShapeByWord[String(word).toLowerCase()] || 'open';
+    const shape = mouthShapes.find((item) => item.id === shapeId) || mouthShapes[0];
+    this.setData({ mouthShape: shape });
+  },
+
+  playMouthWord(event) {
+    const shapeId = event.currentTarget.dataset.mouth || this.data.mouthShape.id;
+    const shape = mouthShapes.find((item) => item.id === shapeId) || mouthShapes[0];
+    this.setData({ mouthShape: shape });
+    if (this.mouthAudio) {
+      this.mouthAudio.stop();
+      this.mouthAudio.destroy();
+    }
+    this.mouthAudio = wx.createInnerAudioContext();
+    this.mouthAudio.src = `audio/${shape.word}.wav`;
+    this.mouthAudio.autoplay = true;
+    this.mouthAudio.onError(() => this.showToast(`请跟着口型读：${shape.word}`));
+    wx.vibrateShort({ type: 'light' });
+    this.showToast(`跟着口型读：${shape.word}`);
+  },
+
   selectPractice(event) {
     if (this.data.selectedAnswer) return;
     const answer = event.currentTarget.dataset.answer;
     const question = this.data.questions[this.data.practiceIndex];
+    this.setMouthForWord(question.answer);
     this.setData({ selectedAnswer: answer });
     if (answer === question.answer) {
       wx.vibrateShort({ type: 'light' });

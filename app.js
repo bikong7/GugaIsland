@@ -47,6 +47,25 @@ const levelCatalog = {
   }
 };
 
+const mouthShapes = [
+  { id: "open", symbol: "/æ/", label: "大开口", word: "cat", meaning: "小猫", hint: "嘴巴张开，舌头放低，声音从口腔中间出来。" },
+  { id: "smile", symbol: "/iː/", label: "笑口音", word: "see", meaning: "看见", hint: "嘴角向两边拉，舌头靠前，声音细长。" },
+  { id: "round", symbol: "/uː/", label: "圆嘴音", word: "food", meaning: "食物", hint: "嘴唇收圆并向前伸，声音从圆圆的小口出来。" },
+  { id: "tongue", symbol: "/θ/", label: "咬舌音", word: "three", meaning: "三", hint: "舌尖轻轻放在上下牙之间，再把气流送出来。" },
+  { id: "lip", symbol: "/p/", label: "双唇音", word: "apple", meaning: "苹果", hint: "双唇先闭合，憋住一点气，再轻轻弹开。" }
+];
+
+const mouthShapeByWord = {
+  hello: "open", hi: "smile", bye: "lip", mom: "round", dad: "open", baby: "open",
+  red: "open", blue: "round", yellow: "smile", cat: "open", dog: "open", bird: "smile",
+  one: "open", two: "round", three: "tongue", eye: "smile", hand: "open", foot: "round",
+  cake: "open", rice: "smile", water: "open", ball: "open", car: "open", doll: "round",
+  stand: "open", sit: "smile", clap: "lip", apple: "open", milk: "smile", bread: "open",
+  book: "round", pen: "lip", school: "round", sunny: "smile", rainy: "open", cloudy: "round",
+  wake: "open", eat: "smile", sleep: "smile", bed: "open", chair: "open", desk: "smile",
+  happy: "open", sad: "open", tired: "smile", tree: "tongue", flower: "round", sky: "smile"
+};
+
 function readLevelProgress(level) {
   const prefix = `guga-${level}`;
   const oldKey = level === "starter";
@@ -119,6 +138,47 @@ function getCurrentLevel() {
   return levelCatalog[state.level];
 }
 
+function getMouthShape(id) {
+  return mouthShapes.find((shape) => shape.id === id) || mouthShapes[0];
+}
+
+function setMouthShape(id) {
+  const shape = getMouthShape(id);
+  const graphic = $("#mouthGraphic");
+  if (!graphic) return;
+  graphic.className = `mouth-graphic shape-${shape.id}`;
+  $("#mouthSound").textContent = shape.symbol;
+  $("#mouthLabel").textContent = shape.label;
+  $("#mouthHint").textContent = shape.hint;
+  $("#mouthWordLabel").textContent = shape.word;
+  $("#mouthWordMeaning").textContent = shape.meaning;
+  document.querySelectorAll(".mouth-tab").forEach((button) => {
+    button.classList.toggle("active", button.dataset.mouth === shape.id);
+  });
+}
+
+function setMouthShapeForWord(word) {
+  setMouthShape(mouthShapeByWord[String(word).toLowerCase()] || "open");
+}
+
+function initMouthLab() {
+  document.querySelectorAll(".mouth-tab").forEach((button) => {
+    button.addEventListener("click", () => {
+      setMouthShape(button.dataset.mouth);
+      const shape = getMouthShape(button.dataset.mouth);
+      speak(shape.word);
+      showToast(`跟着口型读：${shape.word}`);
+    });
+  });
+  $("#mouthWordButton").addEventListener("click", () => {
+    const active = document.querySelector(".mouth-tab.active");
+    const shape = getMouthShape(active?.dataset.mouth);
+    speak(shape.word);
+    showToast(`跟着口型读：${shape.word}`);
+  });
+  setMouthShape("open");
+}
+
 function renderLevelPicker() {
   const level = getCurrentLevel();
   $("#levelDescription").textContent = level.description;
@@ -182,6 +242,7 @@ function renderPractice() {
   const questions = getCurrentLevel().questions;
   const item = questions[state.practiceIndex];
   state.hasAnswered = false;
+  setMouthShapeForWord(item.answer);
   $("#practiceProgress").textContent = `${state.practiceIndex + 1} / ${questions.length}`;
   $("#practiceCard").innerHTML = `
     <div class="practice-question">
@@ -193,7 +254,10 @@ function renderPractice() {
       ${item.options.map((option) => `<button class="option-button" type="button" data-answer="${option.label}"><span class="option-art">${option.art}</span><span>${option.label}</span></button>`).join("")}
     </div>
   `;
-  $("#speakQuestion").addEventListener("click", () => speak(item.answer));
+  $("#speakQuestion").addEventListener("click", () => {
+    setMouthShapeForWord(item.answer);
+    speak(item.answer);
+  });
   document.querySelectorAll(".option-button").forEach((button) => {
     button.addEventListener("click", () => answerQuestion(button, item));
   });
@@ -211,6 +275,7 @@ function answerQuestion(button, item) {
     state.stars += 1;
     saveLevelProgress();
     button.classList.add("correct");
+    setMouthShapeForWord(item.answer);
     speak(item.answer);
     showToast("答对啦！你真是英语小能手 ⭐");
     renderDailyProgress();
@@ -468,6 +533,7 @@ function setActiveNav(view) {
   document.querySelectorAll(".nav-item").forEach((button) => button.classList.toggle("active", button.dataset.view === view));
 }
 
+initMouthLab();
 renderLessons();
 renderPractice();
 renderDailyProgress();

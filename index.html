@@ -113,6 +113,52 @@
             <div class="practice-progress" id="practiceProgress">1 / 3</div>
           </div>
           <div class="practice-card" id="practiceCard"></div>
+          <div class="mouth-lab" id="mouthLab" aria-labelledby="mouthLabTitle">
+            <div class="mouth-lab-heading">
+              <div>
+                <span class="section-kicker">PRONUNCIATION MIRROR</span>
+                <h3 id="mouthLabTitle">发音小镜子</h3>
+                <p>点一个声音，看看嘴巴和舌头怎么动，再跟着例词读一读。</p>
+              </div>
+              <span class="mouth-live"><i></i>口型演示</span>
+            </div>
+            <div class="mouth-lab-body">
+              <div class="mouth-stage" aria-hidden="true">
+                <span class="mouth-cheek cheek-left"></span>
+                <span class="mouth-cheek cheek-right"></span>
+                <span class="mouth-eye eye-left"></span>
+                <span class="mouth-eye eye-right"></span>
+                <div class="mouth-graphic shape-open" id="mouthGraphic">
+                  <span class="mouth-opening"></span>
+                  <span class="mouth-teeth"></span>
+                  <span class="mouth-tongue"></span>
+                </div>
+                <span class="air-line air-line-one"></span>
+                <span class="air-line air-line-two"></span>
+              </div>
+              <div class="mouth-info">
+                <div class="mouth-sound-row">
+                  <b id="mouthSound">/æ/</b>
+                  <span id="mouthLabel">大开口</span>
+                </div>
+                <p id="mouthHint">嘴巴张开，舌头放低，声音从口腔中间出来。</p>
+                <div class="mouth-example">
+                  <span>例词</span>
+                  <button id="mouthWordButton" type="button" aria-label="播放例词">
+                    <span id="mouthWordLabel">cat</span><span class="mouth-word-speaker">🔊</span>
+                  </button>
+                  <small id="mouthWordMeaning">小猫</small>
+                </div>
+              </div>
+            </div>
+            <div class="mouth-tabs" id="mouthTabs" role="group" aria-label="选择发音口型">
+              <button type="button" class="mouth-tab active" data-mouth="open"><b>/æ/</b><span>大开口</span></button>
+              <button type="button" class="mouth-tab" data-mouth="smile"><b>/iː/</b><span>笑口音</span></button>
+              <button type="button" class="mouth-tab" data-mouth="round"><b>/uː/</b><span>圆嘴音</span></button>
+              <button type="button" class="mouth-tab" data-mouth="tongue"><b>/θ/</b><span>咬舌音</span></button>
+              <button type="button" class="mouth-tab" data-mouth="lip"><b>/p/</b><span>双唇音</span></button>
+            </div>
+          </div>
         </section>
 
         <section class="section-block island-section" aria-labelledby="islandTitle">
