@@ -300,7 +300,6 @@ function buildStoryPages(lesson) {
 function renderStoryPage(lesson) {
   const pages = buildStoryPages(lesson);
   const page = pages[state.storyPage];
-  $("#storyScene").className = `story-scene story-page-${state.storyPage}`;
   $("#storyCharacter").textContent = state.profile.avatar;
   $("#storyProp").textContent = page.art;
   $("#storyStep").textContent = `${state.storyPage + 1} / ${pages.length}`;
@@ -328,7 +327,10 @@ function openLessonModal(lesson) {
   title.textContent = lesson.title;
   icon.textContent = lesson.art;
   content.innerHTML = `
-    <div class="lesson-meta"><span>${lesson.badge}</span><b>完成可得 ${lesson.reward} 颗星</b></div>
+    <div class="lesson-meta">
+      <span>${lesson.badge}</span><b>完成可得 ${lesson.reward} 颗星</b>
+      <div class="lesson-feedback" role="status"></div>
+    </div>
     <p class="lesson-modal-intro">${lesson.fun}。今天学会这 3 个小词语，跟着咕嘎一起说出来吧！</p>
     <div class="story-stage" id="storyScene">
       <div class="story-sky"><span class="story-sun">☀️</span><span class="story-cloud">☁️</span><span class="story-star">✦</span></div>
@@ -354,6 +356,7 @@ function openLessonModal(lesson) {
     <button class="primary-button modal-start" id="lessonStartButton" type="button"><span>${lesson.done ? "再玩一次" : "完成这一课"}</span><span class="button-arrow">→</span></button>
   `;
   $("#modalBackdrop").hidden = false;
+  $(".modal").scrollTop = 0;
   state.storyPage = 0;
   renderStoryPage(lesson);
   $("#storyPrev").addEventListener("click", () => {
@@ -432,7 +435,8 @@ function speak(text) {
 
 let toastTimer;
 function showToast(message) {
-  const toast = $("#toast");
+  const toast = $("#modalBackdrop:not([hidden]) .lesson-feedback") || $("#toast");
+  $(".toast.show, .lesson-feedback.show")?.classList.remove("show");
   toast.textContent = message;
   toast.classList.add("show");
   clearTimeout(toastTimer);
