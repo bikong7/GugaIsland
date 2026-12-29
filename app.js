@@ -4,14 +4,15 @@ const levelCatalog = {
     english: "STARTER",
     description: "从生活词汇开始，先听懂、再开口。",
     lessons: [
-      { id: 1, title: "Hello!", subtitle: "打个招呼吧", badge: "故事", fun: "和咕嘎一起认识新朋友", reward: 2, storyId: "story-starter-hello", art: "👋", done: true, locked: false, words: [{ word: "hello", meaning: "你好", art: "👋" }, { word: "hi", meaning: "嗨", art: "😊" }, { word: "bye", meaning: "再见", art: "🙋" }] },
-      { id: 2, title: "My Family", subtitle: "我的家人", badge: "找一找", fun: "去咕嘎的家里找家人", reward: 2, storyId: "story-starter-family", art: "🏡", done: false, locked: false, words: [{ word: "mom", meaning: "妈妈", art: "👩" }, { word: "dad", meaning: "爸爸", art: "👨" }, { word: "baby", meaning: "宝宝", art: "👶" }] },
-      { id: 3, title: "Colors", subtitle: "缤纷颜色", badge: "涂一涂", fun: "给小岛画上漂亮的颜色", reward: 2, storyId: "story-starter-colors", art: "🎨", done: false, locked: false, words: [{ word: "red", meaning: "红色", art: "🔴" }, { word: "blue", meaning: "蓝色", art: "🔵" }, { word: "yellow", meaning: "黄色", art: "🟡" }] },
-      { id: 4, title: "Animals", subtitle: "动物朋友", badge: "猜一猜", fun: "听声音猜猜谁藏在树后面", reward: 3, storyId: "story-starter-animals", art: "🐯", done: false, locked: false, words: [{ word: "cat", meaning: "小猫", art: "🐱" }, { word: "dog", meaning: "小狗", art: "🐶" }, { word: "bird", meaning: "小鸟", art: "🐦" }] },
-      { id: 5, title: "Numbers", subtitle: "数一数 1-10", badge: "数一数", fun: "帮助小螃蟹数出贝壳", reward: 3, storyId: "story-starter-numbers", art: "🔢", done: false, locked: true, words: [{ word: "one", meaning: "一", art: "1️⃣" }, { word: "two", meaning: "二", art: "2️⃣" }, { word: "three", meaning: "三", art: "3️⃣" }] },
-      { id: 6, title: "My Body", subtitle: "我的身体", badge: "动一动", fun: "跟着口令拍拍手、跺跺脚", reward: 3, storyId: "story-starter-body", art: "👐", done: false, locked: true, words: [{ word: "eye", meaning: "眼睛", art: "👀" }, { word: "hand", meaning: "手", art: "✋" }, { word: "foot", meaning: "脚", art: "🦶" }] },
-      { id: 7, title: "Food Time", subtitle: "好吃的食物", badge: "尝一尝", fun: "给小动物准备一份点心", reward: 3, storyId: "story-starter-food", art: "🍪", done: false, locked: true, words: [{ word: "cake", meaning: "蛋糕", art: "🍰" }, { word: "rice", meaning: "米饭", art: "🍚" }, { word: "water", meaning: "水", art: "💧" }] },
-      { id: 8, title: "My Toys", subtitle: "我的玩具", badge: "寻宝", fun: "在玩具箱里找到宝藏", reward: 4, storyId: "story-starter-toys", art: "🧸", done: false, locked: true, words: [{ word: "ball", meaning: "球", art: "⚽" }, { word: "car", meaning: "小汽车", art: "🚗" }, { word: "doll", meaning: "娃娃", art: "🪆" }] }
+      { id: 1, title: "Hello!", subtitle: "码头迎新会", reward: 2, mission: "starter-hello", art: "👋", words: [{ word: "hello", meaning: "你好", art: "👋" }, { word: "hi", meaning: "嗨", art: "😊" }, { word: "bye", meaning: "再见", art: "🙋" }] },
+      { id: 2, title: "My Family", subtitle: "排好全家福", reward: 2, mission: "starter-family", art: "🏡", words: [{ word: "mom", meaning: "妈妈", art: "👩" }, { word: "dad", meaning: "爸爸", art: "👨" }, { word: "baby", meaning: "宝宝", art: "👶" }] },
+      { id: 3, title: "Colors", subtitle: "全家福掉色啦", reward: 2, mission: "starter-colors", art: "🎨", words: [{ word: "red", meaning: "红色", art: "🔴" }, { word: "blue", meaning: "蓝色", art: "🔵" }, { word: "yellow", meaning: "黄色", art: "🟡" }] },
+      { id: 4, title: "Animals", subtitle: "森林围巾店", reward: 3, mission: "starter-animals", art: "🐯", words: [{ word: "cat", meaning: "小猫", art: "🐱" }, { word: "dog", meaning: "小狗", art: "🐶" }, { word: "bird", meaning: "小鸟", art: "🐦" }] },
+      { id: 5, title: "Numbers", subtitle: "海滩捡贝壳", reward: 3, mission: "starter-numbers", art: "🔢", words:
+        ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"].map((word, i) => ({ word, meaning: "一二三四五六七八九十"[i], art: String(i + 1) })) },
+      { id: 6, title: "My Body", subtitle: "咕嘎模仿秀", reward: 3, mission: "starter-body", art: "👐", words: [{ word: "eye", meaning: "眼睛", art: "👁️" }, { word: "hand", meaning: "手", art: "✋" }, { word: "foot", meaning: "脚", art: "🦶" }] },
+      { id: 7, title: "Food Time", subtitle: "动物野餐会", reward: 3, mission: "starter-food", art: "🍪", words: [{ word: "cake", meaning: "蛋糕", art: "🍰" }, { word: "rice", meaning: "米饭", art: "🍚" }, { word: "water", meaning: "水", art: "💧" }] },
+      { id: 8, title: "My Toys", subtitle: "玩具派对", reward: 4, mission: "starter-toys", art: "🧸", words: [{ word: "ball", meaning: "球", art: "⚽" }, { word: "car", meaning: "小汽车", art: "🚗" }, { word: "doll", meaning: "娃娃", art: "🪆" }] }
     ],
     questions: [
       { prompt: "听一听，找出 cat", chinese: "小猫在哪里？", answer: "cat", options: [{ label: "cat", art: "🐱" }, { label: "dog", art: "🐶" }, { label: "bird", art: "🐦" }] },
@@ -27,14 +28,14 @@ const levelCatalog = {
     english: "BEGINNER",
     description: "开始用简单短句表达自己，学会更多日常词汇。",
     lessons: [
-      { id: 1, title: "Daily Actions", subtitle: "日常动作", badge: "律动", fun: "跟着节奏做动作、说英语", reward: 2, storyId: "story-beginner-actions", art: "🏃", done: true, locked: false, words: [{ word: "stand", meaning: "站起来", art: "🙆" }, { word: "sit", meaning: "坐下", art: "🧘" }, { word: "clap", meaning: "拍手", art: "👏" }] },
-      { id: 2, title: "Food", subtitle: "美味食物", badge: "小厨师", fun: "为小伙伴做一份彩虹早餐", reward: 2, storyId: "story-beginner-food", art: "🍎", done: false, locked: false, words: [{ word: "apple", meaning: "苹果", art: "🍎" }, { word: "milk", meaning: "牛奶", art: "🥛" }, { word: "bread", meaning: "面包", art: "🍞" }] },
-      { id: 3, title: "My School", subtitle: "我的学校", badge: "探险", fun: "背上书包，出发去学校", reward: 2, storyId: "story-beginner-school", art: "🎒", done: false, locked: false, words: [{ word: "book", meaning: "书", art: "📖" }, { word: "pen", meaning: "笔", art: "🖊️" }, { word: "school", meaning: "学校", art: "🏫" }] },
-      { id: 4, title: "Weather", subtitle: "今天的天气", badge: "小小播报员", fun: "做一次英文天气播报", reward: 3, storyId: "story-beginner-weather", art: "☀️", done: false, locked: false, words: [{ word: "sunny", meaning: "晴朗的", art: "☀️" }, { word: "rainy", meaning: "下雨的", art: "🌧️" }, { word: "cloudy", meaning: "多云的", art: "☁️" }] },
-      { id: 5, title: "My Day", subtitle: "我的一天", badge: "时间线", fun: "把一天的活动排排队", reward: 3, storyId: "story-beginner-day", art: "⏰", done: false, locked: true, words: [{ word: "wake", meaning: "醒来", art: "🌅" }, { word: "eat", meaning: "吃", art: "🍽️" }, { word: "sleep", meaning: "睡觉", art: "😴" }] },
-      { id: 6, title: "My Room", subtitle: "我的房间", badge: "找宝藏", fun: "在房间里找到藏起来的物品", reward: 3, storyId: "story-beginner-room", art: "🛏️", done: false, locked: true, words: [{ word: "bed", meaning: "床", art: "🛏️" }, { word: "chair", meaning: "椅子", art: "🪑" }, { word: "desk", meaning: "书桌", art: "🖥️" }] },
-      { id: 7, title: "Feelings", subtitle: "我的心情", badge: "表情秀", fun: "用表情演一演今天的心情", reward: 3, storyId: "story-beginner-feelings", art: "😄", done: false, locked: true, words: [{ word: "happy", meaning: "开心的", art: "😄" }, { word: "sad", meaning: "难过的", art: "😢" }, { word: "tired", meaning: "累的", art: "🥱" }] },
-      { id: 8, title: "Nature", subtitle: "自然世界", badge: "小小观察家", fun: "发现天空、树和花朵的秘密", reward: 4, storyId: "story-beginner-nature", art: "🌳", done: false, locked: true, words: [{ word: "tree", meaning: "树", art: "🌳" }, { word: "flower", meaning: "花", art: "🌸" }, { word: "sky", meaning: "天空", art: "🌤️" }] }
+      { id: 1, title: "Daily Actions", subtitle: "跟着教练动", reward: 2, mission: "beginner-actions", art: "🏃", words: [{ word: "stand", meaning: "站起来", art: "🧍" }, { word: "sit", meaning: "坐下", art: "🧘" }, { word: "clap", meaning: "拍手", art: "👏" }] },
+      { id: 2, title: "Food", subtitle: "早餐小厨师", reward: 2, mission: "beginner-food", art: "🍎", words: [{ word: "apple", meaning: "苹果", art: "🍎" }, { word: "milk", meaning: "牛奶", art: "🥛" }, { word: "bread", meaning: "面包", art: "🍞" }] },
+      { id: 3, title: "My School", subtitle: "上学小帮手", reward: 2, mission: "beginner-school", art: "🎒", words: [{ word: "book", meaning: "书", art: "📖" }, { word: "pen", meaning: "笔", art: "🖊️" }, { word: "school", meaning: "学校", art: "🏫" }] },
+      { id: 4, title: "Weather", subtitle: "小岛天气台", reward: 3, mission: "beginner-weather", art: "☀️", words: [{ word: "sunny", meaning: "晴朗的", art: "☀️" }, { word: "rainy", meaning: "下雨的", art: "🌧️" }, { word: "cloudy", meaning: "多云的", art: "☁️" }] },
+      { id: 5, title: "My Day", subtitle: "修好小闹钟", reward: 3, mission: "beginner-day", art: "⏰", words: [{ word: "wake", meaning: "醒来", art: "🌅" }, { word: "eat", meaning: "吃", art: "🍽️" }, { word: "sleep", meaning: "睡觉", art: "😴" }] },
+      { id: 6, title: "My Room", subtitle: "房间寻宝记", reward: 3, mission: "beginner-room", art: "🛏️", words: [{ word: "bed", meaning: "床", art: "🛏️" }, { word: "chair", meaning: "椅子", art: "🪑" }, { word: "desk", meaning: "书桌", art: "🖥️" }] },
+      { id: 7, title: "Feelings", subtitle: "心情照相馆", reward: 3, mission: "beginner-feelings", art: "😄", words: [{ word: "happy", meaning: "开心的", art: "😄" }, { word: "sad", meaning: "难过的", art: "😢" }, { word: "tired", meaning: "累的", art: "🥱" }] },
+      { id: 8, title: "Nature", subtitle: "小鸟去旅行", reward: 4, mission: "beginner-nature", art: "🌳", words: [{ word: "tree", meaning: "树", art: "🌳" }, { word: "flower", meaning: "花", art: "🌸" }, { word: "sky", meaning: "天空", art: "🌤️" }] }
     ],
     questions: [
       { prompt: "听一听，找出 stand", chinese: "站起来是哪一个？", answer: "stand", options: [{ label: "stand", art: "🙆" }, { label: "sit", art: "🧘" }, { label: "clap", art: "👏" }] },
@@ -70,33 +71,23 @@ function readLevelProgress(level) {
   const prefix = `guga-${level}`;
   const oldKey = level === "starter";
   return {
-    practiceCompleted: Number(localStorage.getItem(`${prefix}-practice-completed`) ?? (oldKey ? localStorage.getItem("guga-practice-completed") : 1) ?? 1),
-    stars: Number(localStorage.getItem(`${prefix}-stars`) ?? (oldKey ? localStorage.getItem("guga-stars") : 4) ?? 4),
-    attempts: Number(localStorage.getItem(`${prefix}-attempts`) ?? (oldKey ? localStorage.getItem("guga-attempts") : 1) ?? 1),
-    correctCount: Number(localStorage.getItem(`${prefix}-correct`) ?? (oldKey ? localStorage.getItem("guga-correct") : 1) ?? 1),
+    practiceCompleted: Number(localStorage.getItem(`${prefix}-practice-completed`) ?? (oldKey ? localStorage.getItem("guga-practice-completed") : null) ?? 0),
+    stars: Number(localStorage.getItem(`${prefix}-stars`) ?? (oldKey ? localStorage.getItem("guga-stars") : null) ?? 0),
+    attempts: Number(localStorage.getItem(`${prefix}-attempts`) ?? (oldKey ? localStorage.getItem("guga-attempts") : null) ?? 0),
+    correctCount: Number(localStorage.getItem(`${prefix}-correct`) ?? (oldKey ? localStorage.getItem("guga-correct") : null) ?? 0),
     completedLessons: readCompletedLessons(level)
   };
 }
 
 function readCompletedLessons(level) {
   const stored = localStorage.getItem(`guga-${level}-lessons`);
-  if (!stored) return [1];
+  if (!stored) return [];
   try {
     const parsed = JSON.parse(stored);
-    return Array.isArray(parsed) && parsed.length ? parsed : [1];
+    return Array.isArray(parsed) ? parsed : [];
   } catch {
-    return [1];
+    return [];
   }
-}
-
-function refreshLessonLocks(level) {
-  const lessons = levelCatalog[level].lessons;
-  const completed = state.level === level ? state.completedLessons : readCompletedLessons(level);
-  const highestCompleted = Math.max(...completed, 1);
-  lessons.forEach((lesson) => {
-    lesson.done = completed.includes(lesson.id);
-    lesson.locked = lesson.id > 4 && lesson.id > highestCompleted + 1;
-  });
 }
 
 function saveLevelProgress() {
@@ -122,7 +113,6 @@ function readProfile() {
 const state = {
   level: selectedLevel,
   practiceIndex: 0,
-  storyPage: 0,
   profile: readProfile(),
   completed: Number(localStorage.getItem("guga-completed") || 1),
   ...initialProgress,
@@ -130,7 +120,6 @@ const state = {
   hasAnswered: false
 };
 
-refreshLessonLocks(selectedLevel);
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -174,40 +163,38 @@ function initMouthLab() {
 
 function currentLesson() {
   const lessons = getCurrentLevel().lessons;
-  return lessons.find((lesson) => !lesson.done) || lessons[0];
+  return lessons.find(lesson => !state.completedLessons.includes(lesson.id)) || lessons[0];
 }
 
 function renderLessons() {
   const current = currentLesson();
   $("#lessonNumber").textContent = `第 ${current.id} 课`;
   $("#lessonTitle").textContent = current.title;
+  $("#lessonTitle").classList.toggle("long-title", current.title.length > 10);
   $("#lessonSubtitle").textContent = current.subtitle;
-  $("#continueLabel").textContent = current.done ? "再学一次" : "继续学习";
+  $("#continueLabel").textContent = state.completedLessons.includes(current.id) ? "再学一次" : state.completedLessons.length ? "继续学习" : "开始学习";
   document.querySelectorAll("[data-level]").forEach((button) => {
     button.setAttribute("aria-pressed", button.dataset.level === state.level);
   });
   const lessons = getCurrentLevel().lessons;
+  const done = lesson => state.completedLessons.includes(lesson.id);
   $("#lessonGrid").innerHTML = lessons.map((lesson) => `
-    <button class="lesson-card ${lesson.locked ? "locked" : ""}" data-lesson="${lesson.id}">
-      <span class="lesson-meta">第${lesson.id}课<b aria-label="${lesson.done ? "已学完" : lesson.locked ? "未解锁" : ""}">${lesson.done ? "✓" : lesson.locked ? "🔒" : ""}</b></span>
+    <button class="lesson-card" data-lesson="${lesson.id}">
+      <span class="lesson-meta">第${lesson.id}课<b aria-label="${done(lesson) ? "已学完" : ""}">${done(lesson) ? "✓" : ""}</b></span>
       <span class="art">${lesson.art}</span><b lang="en">${lesson.title}</b>${lesson.subtitle}
     </button>
   `).join("");
   document.querySelectorAll(".lesson-card").forEach((card) => {
     card.addEventListener("click", () => {
       const lesson = lessons.find((item) => item.id === Number(card.dataset.lesson));
-      if (lesson.locked) {
-        showToast(`先学完第 ${lesson.id - 1} 课吧！`);
-        return;
-      }
       openLessonModal(lesson);
     });
   });
 
-  const words = lessons.filter((lesson) => lesson.done).flatMap((lesson) => lesson.words);
-  $("#reviewGrid").innerHTML = words.map((item) => `
+  const words = lessons.filter(done).flatMap((lesson) => lesson.words);
+  $("#reviewGrid").innerHTML = !words.length ? `<a class="empty-review" href="#courses">先去学一课，单词就会出现在这里 →</a>` : words.map((item) => `
     <button class="word-card" data-word="${item.word}"><img src="miniprogram/images/sound.svg" alt="播放" />
-      <span class="art">${item.art}</span><b lang="en">${item.word}</b>${item.meaning}
+      <span class="art">${picture(item.word)}</span><b lang="en">${item.word}</b>${item.meaning}
     </button>
   `).join("");
   document.querySelectorAll(".word-card").forEach((button) => {
@@ -234,7 +221,6 @@ function selectLevel(level) {
   state.practiceIndex = 0;
   Object.assign(state, readLevelProgress(level));
   localStorage.setItem("guga-level", level);
-  refreshLessonLocks(level);
   renderLessons();
   renderPractice();
   renderDailyProgress();
@@ -286,54 +272,170 @@ function answerQuestion(button, item) {
 }
 
 const dialog = $("dialog");
+
+function readReports(level) {
+  const result = {};
+  for (const lesson of levelCatalog[level].lessons) {
+    const report = localStorage.getItem(`guga-${lesson.mission}`);
+    if (report) result[lesson.mission] = report;
+  }
+  return result;
+}
+
+const pictureWords = Object.fromEntries(Object.values(levelCatalog).flatMap(level =>
+  level.lessons.flatMap(lesson => lesson.words.map(item => [item.word, item]))));
+Object.assign(pictureWords, {
+  rabbit: { art: "🐰", meaning: "兔兔" }, dolphin: { art: "🐬", meaning: "多多" }, owl: { art: "🦉", meaning: "猫头鹰" },
+  home: { art: "🏡", meaning: "家" }, beach: { art: "🏖️", meaning: "海滩" }, bag: { art: "🎒", meaning: "书包" }
+});
+
+function picture(key) {
+  if (["desk", "mom", "dad"].includes(key)) return `<img src="images/${key}.svg" alt="" />`;
+  return pictureWords[key].art;
+}
+
+function missionReport(script, score) {
+  const challenge = { independent: "独立", replayed: "重听后", guided: "提示后" };
+  const errors = Object.entries(score.errors).map(([key, n]) => `${key}（${n} 次）`);
+  const review = errors.length ? `选错过的目标：${errors.join("、")}。` : "";
+  return `${script.goal}：独立 ${score.independent} 次，重听后 ${score.replayed} 次，提示后 ${score.guided} 次。换题挑战：${challenge[score.challenge]}完成。${review}口语未评分。`;
+}
+
+function playMissionAudio([clip, ...rest]) {
+  const guide = clip.startsWith("guide-") || missions[clip] || clip === "again";
+  playAudio(missionAudioPath(clip), guide ? "" : clip, rest.length ? () => playMissionAudio(rest) : null);
+}
+
+function finishedPicture(id, view) {
+  const [first, second] = view.picked;
+  const a = picture(first);
+  const b = second ? picture(second) : "";
+  switch (id) {
+    case "starter-animals":
+      return `<span class="dressed">${a}<i class="scarf ink-${second}"></i></span>`;
+    case "starter-numbers":
+      return `<span class="shell-group">${(view.round === 4 ? "⭐" : "🐚").repeat(Number(a))}</span>`;
+    case "starter-toys":
+      return `<span class="toy-set">${a.repeat(Number(b))}</span>`;
+    case "starter-food":
+    case "beginner-food":
+      return `<span class="tray">${a}${b}</span>`;
+    case "beginner-room":
+      return `<span class="on-top">${a}</span>${b}`;
+    case "beginner-weather":
+      return `<span class="forecast">${b}</span>${a}`;
+    case "beginner-feelings":
+    case "starter-hello":
+      return `<span class="friends-pair">${a}${b}</span>`;
+    default:
+      return view.picked.map(key => `<span class="slot">${picture(key)}</span>`).join("<i>›</i>");
+  }
+}
+
+function missionScene(view, lesson, script) {
+  const guga = `<img class="guide" src="miniprogram/images/guga.svg" alt="咕嘎" />`;
+  const listening = view.mode === "listen";
+  const count = script.count && listening;
+  const board = listening && script.board;
+  let display = lesson.art;
+  if (view.mode === "done") display = "🏆";
+  else if (view.mode === "share" || (view.mode === "secret" && !view.focus)) display = "❔";
+  else if (count) display = `${view.round === 4 ? "⭐" : "🐚"} × ${view.picked.length}`;
+  else if (view.mode === "solved" || view.mode === "demo") display = finishedPicture(lesson.mission, view);
+  else if (view.picked) {
+    display = Array.from({ length: view.slots || view.picked.length }, (_, i) =>
+      `<span class="slot ${i === view.picked.length ? "current" : ""}">${view.picked[i] ? picture(view.picked[i]) : "?"}</span>`).join("<i>›</i>");
+  } else if (view.focus) {
+    display = picture(view.focus);
+    if (lesson.mission === "beginner-room" && script.models[view.focus]) display = `<span class="on-top">⚽</span>${display}`;
+    if (script.count && ["say", "model"].includes(view.mode)) display = `<span class="shell-group">${"🐚".repeat(Number(display))}</span>`;
+  }
+  if (board) {
+    const spot = key => `<button class="spot ${key} ${view.reveal && view.hint === key ? "suggested" : ""}" data-act="${key}" aria-label="${pictureWords[key].meaning}"></button>`;
+    const actor = board === "body" ? `<div class="body-map">${guga}${view.options.map(spot).join("")}</div>` :
+      `${view.options.map(spot).join("")}<span class="flying ${view.picked.at(-1) || ""}">🐦</span>`;
+    return `<div class="mission-scene ${script.scene} ${board}">${actor}<div class="route">${display}</div></div>`;
+  }
+  return `<div class="mission-scene ${script.scene}">${guga}<div class="mission-picture ${count ? "basket" : ""}">${display}</div></div>`;
+}
+
+function missionChoices(view, script) {
+  if (!view.options || (script.board && view.mode === "listen")) return "";
+  const collect = script.count && view.mode === "listen";
+  function choice(key) {
+    const selected = collect ? view.picked.includes(key) : view.focus === key;
+    const highlight = !collect && view.reveal && view.hint === key;
+    let label = view.mode === "learn" ? key : "";
+    if (view.mode === "share") label = pictureWords[key].meaning;
+    if (key === "hello" && view.mode !== "learn") label = "问好";
+    if (key === "bye" && view.mode !== "learn") label = "道别";
+    const art = collect ? (view.round === 4 ? "⭐" : "🐚") : picture(key);
+    return `<button data-act="${key}" aria-label="${collect ? art : pictureWords[key].meaning}" class="${selected ? "selected" : ""} ${highlight ? "suggested" : ""}">
+      <span>${art}</span>${label ? `<b>${label}</b>` : ""}${view.learned?.includes(key) ? "<i>✓</i>" : ""}
+    </button>`;
+  }
+  const extras = view.extras?.length ? `<div class="picture-options extras">${view.extras.map(choice).join("")}</div>` : "";
+  return `<div class="picture-options ${script.count ? "numbers" : ""}">${view.options.map(choice).join("")}</div>${extras}`;
+}
+
 function openLessonModal(lesson) {
-  const pages = [{ word: "Let's go!", meaning: lesson.fun, art: lesson.art }, ...lesson.words];
-  $("#modalTitle").textContent = lesson.title;
-  $("#modalContent").innerHTML = `
-    <div class="story-stage" aria-live="polite">
-      <div id="storyProp"></div><b lang="en" id="storyCopy"></b><p id="storyTranslation"></p>
-    </div>
-    <div class="story-controls">
-      <button id="storyPrev" aria-label="上一页">←</button>
-      <button class="primary" id="storyPlay"><img src="miniprogram/images/sound.svg" alt="" /><span></span></button>
-      <button id="storyNext"></button>
-    </div>
-    <div class="story-steps">${pages.map((page, i) => `<button>${i ? page.word : "故事"}</button>`).join("")}</div>`;
-  const steps = document.querySelectorAll(".story-steps button");
-  function showPage(index) {
-    stopAudio();
-    state.storyPage = index;
-    const page = pages[index];
-    $("#storyProp").textContent = page.art;
-    $("#storyCopy").textContent = page.word;
-    $("#storyTranslation").textContent = page.meaning;
-    $("#storyPrev").disabled = index === 0;
-    $("#storyPlay span").textContent = index ? "听单词" : "听故事";
-    const last = index === pages.length - 1;
-    $("#storyNext").textContent = last ? "完成" : "→";
-    $("#storyNext").setAttribute("aria-label", last ? "完成" : "下一页");
-    steps.forEach((step, i) => step.setAttribute("aria-pressed", i === index));
-  }
-  function playPage() {
-    if (state.storyPage) speak(pages[state.storyPage].word);
-    else playAudio(`audio/${lesson.storyId}.wav`, lesson.title);
-  }
-  steps.forEach((step, i) => step.addEventListener("click", () => {
-    showPage(i);
-    playPage();
-  }));
-  $("#storyPrev").addEventListener("click", () => showPage(state.storyPage - 1));
-  $("#storyPlay").addEventListener("click", playPage);
-  $("#storyNext").addEventListener("click", () => {
-    if (state.storyPage < pages.length - 1) {
-      showPage(state.storyPage + 1);
-    } else {
-      const earned = completeLesson(lesson);
-      dialog.close();
-      showToast(earned ? `学完啦！得到 ${lesson.reward} 颗星！` : "复习完成！");
+  const script = missions[lesson.mission];
+  const step = lesson.mission === "starter-colors" ? createColorsLesson() : createMission(lesson.mission, script);
+  function render(action) {
+    const view = step(action);
+    if (view.audio?.length) playMissionAudio(view.audio);
+    if (view.sound) {
+      const followUp = view.fullSentence ? () => playAudio(`audio/colors/${view.fullSentence}.mp3`, view.tip) : null;
+      playAudio(`audio/colors/${view.sound}.mp3`, "", followUp);
     }
-  });
-  showPage(0);
+    if (action === "replay") return;
+    let line = view.line || "";
+    if (view.result) {
+      const report = script ? missionReport(script, view.result) : colorReport(view.result);
+      localStorage.setItem(`guga-${lesson.mission}`, report);
+      line = completeLesson(lesson) ? `获得 ${lesson.reward} 颗星！` : "复习完成！";
+    }
+    if (script && view.hint) {
+      line = view.hint;
+      if (view.reveal) view.tip = script.count ? `选出 ${pictureWords[view.hint].art} 个` : `试试：${pictureWords[view.hint].meaning}`;
+    } else if (script && view.focus && view.mode === "learn" && !view.line) {
+      line = view.focus;
+      view.tip = pictureWords[view.focus].meaning;
+    }
+    $("#modalTitle").innerHTML = `<small>${lesson.title} · ${view.stage}</small>${view.title}`;
+    $("#modalContent").innerHTML = `
+      <div class="lesson-game" aria-live="polite">
+        ${script ? missionScene(view, lesson, script) : `<div class="postcard">
+          ${view.people.map(p => `
+            <button class="koala ${p.active ? "chosen" : ""}" data-act="${p.id}" ${view.choose ? "" : "disabled"}>
+              <img src="images/${p.id}.svg" alt="" />
+              <span class="sunhat ink-${p.hat}"></span><span lang="en">${p.name}</span>
+            </button>`).join("")}
+          <img src="miniprogram/images/guga.svg" class="little-guga" alt="" />
+        </div>`}
+        <div class="color-dialogue">
+          ${line ? `<div ${view.result ? "" : 'lang="en"'}>${line}</div>` : ""}
+          <p>${view.tip}</p>
+        </div>
+        ${script ? missionChoices(view, script) : view.paints.length ? `<div class="paints">${view.paints.map(p => `
+          <button data-act="${p.id}" aria-label="${p.label || p.id}" class="${p.tried ? "tried" : p.hint ? "hinted" : ""}">
+            <span class="swatch ink-${p.id}"></span>${p.label}
+          </button>`).join("")}</div>` : ""}
+        <div class="color-actions">
+          ${view.replay ? `<button class="replay" data-act="replay"><img src="miniprogram/images/sound.svg" alt="" />${view.replay}</button>` : ""}
+          ${view.next ? `<button class="primary" data-act="${view.finish ? "close" : view.submit ? "submit" : "next"}">${view.next}</button>` : ""}
+          ${view.more ? `<button class="text-button" data-act="${view.extra}">${view.more}</button>` : ""}
+        </div>
+      </div>`;
+    dialog.scrollTop = 0;
+    dialog.querySelectorAll("[data-act]").forEach(button => {
+      button.addEventListener("click", () => {
+        if (button.dataset.act === "close") dialog.close();
+        else render(button.dataset.act);
+      });
+    });
+  }
+  render();
   dialog.showModal();
 }
 
@@ -344,26 +446,27 @@ function completeLesson(lesson) {
     state.stars += lesson.reward;
     saveLevelProgress();
   }
-  refreshLessonLocks(state.level);
   renderLessons();
   renderDailyProgress();
   return isNew;
 }
 
-let activeAudio = null;
+const activeAudio = new Audio();
 function stopAudio() {
-  activeAudio?.pause();
-  activeAudio = null;
+  activeAudio.onended = null;
+  activeAudio.pause();
   window.speechSynthesis?.cancel();
 }
 
-function playAudio(path, fallbackText) {
+function playAudio(path, fallbackText, onended = null) {
   stopAudio();
-  const audio = new Audio(path);
-  activeAudio = audio;
-  audio.volume = .92;
-  audio.play().catch(() => {
-    if (activeAudio === audio) speakWithBrowser(fallbackText);
+  activeAudio.src = path;
+  activeAudio.volume = .92;
+  activeAudio.onended = onended;
+  activeAudio.play().catch(error => {
+    if (error.name === "AbortError" || activeAudio.getAttribute("src") !== path) return;
+    if (fallbackText) speakWithBrowser(fallbackText);
+    else showToast("声音没放出来，点一下再听吧");
   });
 }
 
@@ -385,7 +488,7 @@ function speak(word) {
     stopAudio();
     speakWithBrowser(word);
   } else {
-    playAudio(`audio/${word}.wav`, word);
+    playAudio(missionAudioPath(word), word);
   }
 }
 
@@ -409,9 +512,10 @@ function exportLearningData() {
   const data = {
     app: "咕嘎英语岛",
     profile: state.profile,
+    colorReport: localStorage.getItem("guga-starter-colors"),
     levels: {
-      starter: readLevelProgress("starter"),
-      beginner: readLevelProgress("beginner")
+      starter: { ...readLevelProgress("starter"), lessonReports: readReports("starter") },
+      beginner: { ...readLevelProgress("beginner"), lessonReports: readReports("beginner") }
     },
     exportedAt: new Date().toISOString()
   };
@@ -452,16 +556,27 @@ function openProfileModal() {
 }
 
 function openParentReport() {
-  const accuracy = state.attempts ? Math.round(state.correctCount / state.attempts * 100) : 0;
+  const accuracy = state.attempts ? `${Math.round(state.correctCount / state.attempts * 100)}%` : "—";
   $("#modalTitle").textContent = `${getCurrentLevel().name}学习报告`;
   $("#modalContent").innerHTML = `
     <div class="report-grid">
       <div><b>${state.streak} 天</b>连续学习</div>
       <div><b>${state.stars} 颗</b>我的星星</div>
-      <div><b>${accuracy}%</b>正确率</div>
+      <div><b>${accuracy}</b>练习正确率</div>
     </div>
-    <p>陪孩子一起读一读今天的 3 个单词吧！</p>
+    <div id="reportNote"></div>
     <button class="text-button" id="exportProfileButton">导出学习档案</button>`;
+  const reports = readReports(state.level);
+  const entries = getCurrentLevel().lessons.filter(lesson => reports[lesson.mission]);
+  $("#reportNote").textContent = entries.length ? "每课最近一次听力任务 · 口语未评分" : "完成听力任务后，这里会显示每一课的表现。";
+  for (const lesson of entries) {
+    const row = document.createElement("details");
+    const title = document.createElement("summary");
+    title.textContent = `${lesson.title} · ${lesson.subtitle}`;
+    row.append(title, reports[lesson.mission]);
+    row.open = entries.length === 1;
+    $("#reportNote").append(row);
+  }
   $("#exportProfileButton").addEventListener("click", exportLearningData);
   dialog.showModal();
 }
