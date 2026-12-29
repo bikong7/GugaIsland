@@ -20,7 +20,15 @@ const levelCatalog = {
       { id: 13, title: "On the Farm", subtitle: "农场点点名", reward: 3, mission: "starter-farm", art: "🚜", words: [{ word: "cow", meaning: "奶牛", art: "🐮" }, { word: "pig", meaning: "小猪", art: "🐷" }, { word: "duck", meaning: "鸭子", art: "🦆" }] },
       { id: 14, title: "Veggies", subtitle: "菜园丰收啦", reward: 3, mission: "starter-garden", art: "🌽", words: [{ word: "carrot", meaning: "胡萝卜", art: "🥕" }, { word: "corn", meaning: "玉米", art: "🌽" }, { word: "tomato", meaning: "西红柿", art: "🍅" }] },
       { id: 15, title: "Tableware", subtitle: "彩虹餐具店", reward: 3, mission: "starter-table", art: "🥣", words: [{ word: "cup", meaning: "杯子", art: tableware("cup") }, { word: "bowl", meaning: "碗", art: tableware("bowl") }, { word: "spoon", meaning: "勺子", art: tableware("spoon") }] },
-      { id: 16, title: "Sea Life", subtitle: "海底照相馆", reward: 4, mission: "starter-sea", art: "🐳", words: [{ word: "fish", meaning: "鱼", art: "🐠" }, { word: "crab", meaning: "螃蟹", art: "🦀" }, { word: "whale", meaning: "鲸", art: "🐋" }] }
+      { id: 16, title: "Sea Life", subtitle: "海底照相馆", reward: 4, mission: "starter-sea", art: "🐳", words: [{ word: "fish", meaning: "鱼", art: "🐠" }, { word: "crab", meaning: "螃蟹", art: "🦀" }, { word: "whale", meaning: "鲸", art: "🐋" }] },
+      { id: 17, title: "More Colors", subtitle: "海边彩旗队", reward: 3, mission: "starter-flags", art: "🚩", words: [{ word: "green", meaning: "绿色", art: flag("green") }, { word: "pink", meaning: "粉色", art: flag("pink") }, { word: "purple", meaning: "紫色", art: flag("purple") }] },
+      { id: 18, title: "Tiny Pals", subtitle: "草丛观察员", reward: 3, mission: "starter-tiny", art: "🔎", words: [{ word: "ant", meaning: "蚂蚁", art: "🐜" }, { word: "bee", meaning: "蜜蜂", art: "🐝" }, { word: "snail", meaning: "蜗牛", art: "🐌" }] },
+      { id: 19, title: "Camping", subtitle: "露营装备站", reward: 3, mission: "starter-camp", art: "⛺", words: [{ word: "tent", meaning: "帐篷", art: illustration("tent") }, { word: "map", meaning: "地图", art: "🗺️" }, { word: "lamp", meaning: "灯", art: illustration("lamp") }] },
+      { id: 20, title: "Night Sky", subtitle: "星空观测站", reward: 4, mission: "starter-sky", art: "🔭", words: [{ word: "moon", meaning: "月亮", art: "🌙" }, { word: "star", meaning: "星星", art: "⭐" }, { word: "rocket", meaning: "火箭", art: "🚀" }] },
+      { id: 21, title: "Stationery", subtitle: "装好文具盒", reward: 3, mission: "starter-supplies", art: "✏️", words: [{ word: "pencil", meaning: "铅笔", art: "✏️" }, { word: "ruler", meaning: "尺子", art: "📏" }, { word: "eraser", meaning: "橡皮", art: illustration("eraser") }] },
+      { id: 22, title: "Paper Art", subtitle: "手工小课堂", reward: 3, mission: "starter-crafts", art: "✂️", words: [{ word: "cut", meaning: "剪", art: "✂️" }, { word: "fold", meaning: "折", art: illustration("fold") }, { word: "glue", meaning: "粘", art: illustration("glue") }] },
+      { id: 23, title: "My Face", subtitle: "机器人醒醒", reward: 3, mission: "starter-face", art: "🤖", words: [{ word: "ear", meaning: "耳朵", art: "👂" }, { word: "nose", meaning: "鼻子", art: "👃" }, { word: "mouth", meaning: "嘴巴", art: "👄" }] },
+      { id: 24, title: "Art Show", subtitle: "彩纸作品展", reward: 4, mission: "starter-show", art: "🪁", words: [{ word: "kite", meaning: "风筝", art: paperArt("kite") }, { word: "crown", meaning: "王冠", art: paperArt("crown") }, { word: "robot", meaning: "机器人", art: paperArt("robot") }] }
     ],
     questions: [
       { prompt: "听一听，找出 cat", chinese: "小猫在哪里？", answer: "cat", options: [{ label: "cat", art: "🐱" }, { label: "dog", art: "🐶" }, { label: "bird", art: "🐦" }] },
@@ -36,7 +44,15 @@ const levelCatalog = {
       { prompt: "听一听，找出 duck", chinese: "听一听，谁在农场里？", answer: "duck", options: [{ label: "duck", art: "🦆" }, { label: "pig", art: "🐷" }, { label: "cow", art: "🐮" }] },
       { prompt: "听一听，找出 carrot", chinese: "听一听，收到了什么菜？", answer: "carrot", options: [{ label: "corn", art: "🌽" }, { label: "tomato", art: "🍅" }, { label: "carrot", art: "🥕" }] },
       { prompt: "听一听，找出 spoon", chinese: "听一听，要拿哪样餐具？", answer: "spoon", options: [{ label: "bowl", art: tableware("bowl") }, { label: "spoon", art: tableware("spoon") }, { label: "cup", art: tableware("cup") }] },
-      { prompt: "听一听，找出 whale", chinese: "听一听，拍到谁了？", answer: "whale", options: [{ label: "fish", art: "🐠" }, { label: "crab", art: "🦀" }, { label: "whale", art: "🐋" }] }
+      { prompt: "听一听，找出 whale", chinese: "听一听，拍到谁了？", answer: "whale", options: [{ label: "fish", art: "🐠" }, { label: "crab", art: "🦀" }, { label: "whale", art: "🐋" }] },
+      { prompt: "听一听，找出 purple", chinese: "听一听，要哪面旗子？", answer: "purple", options: [{ label: "pink", art: flag("pink") }, { label: "purple", art: flag("purple") }, { label: "green", art: flag("green") }] },
+      { prompt: "听一听，找出 snail", chinese: "听一听，草丛里有谁？", answer: "snail", options: [{ label: "snail", art: "🐌" }, { label: "ant", art: "🐜" }, { label: "bee", art: "🐝" }] },
+      { prompt: "听一听，找出 lamp", chinese: "听一听，露营要带什么？", answer: "lamp", options: [{ label: "map", art: "🗺️" }, { label: "tent", art: illustration("tent") }, { label: "lamp", art: illustration("lamp") }] },
+      { prompt: "听一听，找出 moon", chinese: "听一听，夜空里有什么？", answer: "moon", options: [{ label: "star", art: "⭐" }, { label: "moon", art: "🌙" }, { label: "rocket", art: "🚀" }] },
+      { prompt: "听一听，找出 eraser", chinese: "听一听，装进哪样文具？", answer: "eraser", options: [{ label: "ruler", art: "📏" }, { label: "pencil", art: "✏️" }, { label: "eraser", art: illustration("eraser") }] },
+      { prompt: "听一听，找出 fold", chinese: "听一听，纸片怎么做？", answer: "fold", options: [{ label: "fold", art: illustration("fold") }, { label: "glue", art: illustration("glue") }, { label: "cut", art: "✂️" }] },
+      { prompt: "听一听，找出 mouth", chinese: "听一听，指一指哪里？", answer: "mouth", options: [{ label: "ear", art: "👂" }, { label: "mouth", art: "👄" }, { label: "nose", art: "👃" }] },
+      { prompt: "听一听，找出 crown", chinese: "听一听，展示哪件作品？", answer: "crown", options: [{ label: "crown", art: paperArt("crown") }, { label: "robot", art: paperArt("robot") }, { label: "kite", art: paperArt("kite") }] }
     ]
   },
   beginner: {
@@ -59,7 +75,15 @@ const levelCatalog = {
       { id: 13, title: "Lunch", subtitle: "农场小餐厅", reward: 3, mission: "beginner-lunch", art: "🍴", words: [{ word: "soup", meaning: "汤", art: "🍲" }, { word: "salad", meaning: "沙拉", art: "🥗" }, { word: "pizza", meaning: "披萨", art: "🍕" }] },
       { id: 14, title: "I Can!", subtitle: "运动会报名", reward: 3, mission: "beginner-sports", art: "🏅", words: [{ word: "run", meaning: "跑步", art: "🏃" }, { word: "jump", meaning: "跳跃", art: illustration("jump") }, { word: "swim", meaning: "游泳", art: "🏊" }] },
       { id: 15, title: "Hobbies", subtitle: "兴趣小队", reward: 3, mission: "beginner-hobbies", art: "🎨", words: [{ word: "paint", meaning: "画画", art: "🎨" }, { word: "sing", meaning: "唱歌", art: "🎤" }, { word: "dance", meaning: "跳舞", art: "💃" }] },
-      { id: 16, title: "Directions", subtitle: "小船寻宝记", reward: 4, mission: "beginner-directions", art: "🧭", words: [{ word: "left", meaning: "向左", art: "⬅️" }, { word: "right", meaning: "向右", art: "➡️" }, { word: "up", meaning: "向上", art: "⬆️" }] }
+      { id: 16, title: "Directions", subtitle: "小船寻宝记", reward: 4, mission: "beginner-directions", art: "🧭", words: [{ word: "left", meaning: "向左", art: "⬅️" }, { word: "right", meaning: "向右", art: "➡️" }, { word: "up", meaning: "向上", art: "⬆️" }] },
+      { id: 17, title: "Camp Day", subtitle: "营地的一天", reward: 3, mission: "beginner-dayparts", art: "🌄", words: [{ word: "morning", meaning: "早上", art: campSky("morning") }, { word: "afternoon", meaning: "下午", art: campSky("afternoon") }, { word: "night", meaning: "夜里", art: campSky("night") }] },
+      { id: 18, title: "What Time?", subtitle: "整点出发啦", reward: 3, mission: "beginner-clock", art: "⏰", words: [{ word: "pack", meaning: "收拾行李", art: illustration("pack") }, { word: "cook", meaning: "做饭", art: "🍳" }, { word: "hike", meaning: "徒步", art: illustration("hike") }] },
+      { id: 19, title: "Hide & Seek", subtitle: "帐篷躲猫猫", reward: 3, mission: "beginner-hide", art: "🐰", words: [{ word: "beside", meaning: "在旁边", art: hidingSpot("beside") }, { word: "behind", meaning: "在后面", art: hidingSpot("behind") }, { word: "between", meaning: "在两者之间", art: hidingSpot("between") }] },
+      { id: 20, title: "Space Mail", subtitle: "星际快递站", reward: 4, mission: "beginner-space", art: "🚀", words: [{ word: "Earth", meaning: "地球", art: "🌍" }, { word: "Mars", meaning: "火星", art: illustration("mars") }, { word: "Saturn", meaning: "土星", art: "🪐" }] },
+      { id: 21, title: "At School", subtitle: "校园失物招领", reward: 3, mission: "beginner-campus", art: "🏫", words: [{ word: "classroom", meaning: "教室", art: illustration("classroom") }, { word: "gym", meaning: "体育馆", art: illustration("gym") }, { word: "library", meaning: "图书馆", art: illustration("library") }] },
+      { id: 22, title: "Sizes", subtitle: "作品订制铺", reward: 3, mission: "beginner-sizes", art: "📐", words: [{ word: "small", meaning: "小号", art: sizeSample("small") }, { word: "medium", meaning: "中号", art: sizeSample("medium") }, { word: "large", meaning: "大号", art: sizeSample("large") }] },
+      { id: 23, title: "The Race", subtitle: "小岛颁奖台", reward: 3, mission: "beginner-race", art: "🏆", words: [{ word: "first", meaning: "第一名", art: "🥇" }, { word: "second", meaning: "第二名", art: "🥈" }, { word: "third", meaning: "第三名", art: "🥉" }] },
+      { id: 24, title: "School Fair", subtitle: "校园义卖会", reward: 4, mission: "beginner-fair", art: "🛍️", words: [{ word: "badge", meaning: "徽章", art: illustration("badge") }, { word: "card", meaning: "贺卡", art: illustration("card") }, { word: "sticker", meaning: "贴纸", art: illustration("sticker") }] }
     ],
     questions: [
       { prompt: "听一听，找出 stand", chinese: "站起来是哪一个？", answer: "stand", options: [{ label: "stand", art: "🙆" }, { label: "sit", art: "🧘" }, { label: "clap", art: "👏" }] },
@@ -75,7 +99,15 @@ const levelCatalog = {
       { prompt: "听一听，找出 soup", chinese: "听一听，午餐点了什么？", answer: "soup", options: [{ label: "salad", art: "🥗" }, { label: "pizza", art: "🍕" }, { label: "soup", art: "🍲" }] },
       { prompt: "听一听，找出 jump", chinese: "听一听，做哪个动作？", answer: "jump", options: [{ label: "jump", art: illustration("jump") }, { label: "run", art: "🏃" }, { label: "swim", art: "🏊" }] },
       { prompt: "听一听，找出 sing", chinese: "听一听，喜欢做什么？", answer: "sing", options: [{ label: "dance", art: "💃" }, { label: "sing", art: "🎤" }, { label: "paint", art: "🎨" }] },
-      { prompt: "听一听，找出 left", chinese: "听一听，小船往哪儿走？", answer: "left", options: [{ label: "up", art: "⬆️" }, { label: "right", art: "➡️" }, { label: "left", art: "⬅️" }] }
+      { prompt: "听一听，找出 left", chinese: "听一听，小船往哪儿走？", answer: "left", options: [{ label: "up", art: "⬆️" }, { label: "right", art: "➡️" }, { label: "left", art: "⬅️" }] },
+      { prompt: "听一听，找出 afternoon", chinese: "听一听，什么时候出发？", answer: "afternoon", options: [{ label: "morning", art: campSky("morning") }, { label: "afternoon", art: campSky("afternoon") }, { label: "night", art: campSky("night") }] },
+      { prompt: "听一听，找出 hike", chinese: "听一听，明早要做什么？", answer: "hike", options: [{ label: "cook", art: "🍳" }, { label: "pack", art: illustration("pack") }, { label: "hike", art: illustration("hike") }] },
+      { prompt: "听一听，找出 behind", chinese: "听一听，兔兔躲在哪儿？", answer: "behind", options: [{ label: "behind", art: hidingSpot("behind") }, { label: "between", art: hidingSpot("between") }, { label: "beside", art: hidingSpot("beside") }] },
+      { prompt: "听一听，找出 Mars", chinese: "听一听，飞往哪颗行星？", answer: "Mars", options: [{ label: "Saturn", art: "🪐" }, { label: "Mars", art: illustration("mars") }, { label: "Earth", art: "🌍" }] },
+      { prompt: "听一听，找出 library", chinese: "听一听，去哪里领文具？", answer: "library", options: [{ label: "gym", art: illustration("gym") }, { label: "classroom", art: illustration("classroom") }, { label: "library", art: illustration("library") }] },
+      { prompt: "听一听，找出 medium", chinese: "听一听，顾客要多大的？", answer: "medium", options: [{ label: "medium", art: sizeSample("medium") }, { label: "large", art: sizeSample("large") }, { label: "small", art: sizeSample("small") }] },
+      { prompt: "听一听，找出 third", chinese: "听一听，得了第几名？", answer: "third", options: [{ label: "second", art: "🥈" }, { label: "first", art: "🥇" }, { label: "third", art: "🥉" }] },
+      { prompt: "听一听，找出 badge", chinese: "听一听，买哪样纪念品？", answer: "badge", options: [{ label: "sticker", art: illustration("sticker") }, { label: "badge", art: illustration("badge") }, { label: "card", art: illustration("card") }] }
     ]
   }
 };
@@ -325,6 +357,67 @@ function sticker(shape, color = "teal") {
   return `<span class="sticker ${shape} ink-${color}"></span>`;
 }
 
+function paperArt(item, color = "teal") {
+  const fill = { teal: "#15ac9c", red: "#f74e54", blue: "#3081ed", yellow: "#ffd428" }[color];
+  const designs = {
+    kite: `<path d="M48 72q-28 25 4 23t33-10" fill="none" stroke="#26516e" stroke-width="4"/>
+      <path d="M48 3 89 30 48 80 7 30Z"/><path d="M48 3v27H7ZM48 80V30h41Z" fill="#182e532e"/>
+      <path d="M48 5v71M10 30h76" stroke="#fff9" stroke-width="3"/><path d="M58 85l22 13V82l-22 16Z"/>`,
+    crown: `<path d="M5 22l24 21 21-30 21 30 24-21-11 61H16Z"/>
+      <path d="M17 69h66" stroke="#fff8" stroke-width="6"/><path d="M50 35l10 12-10 12-10-12Z" fill="#fff"/>
+      <circle cx="6" cy="22" r="5"/><circle cx="94" cy="22" r="5"/><circle cx="50" cy="12" r="6"/>`,
+    robot: `<path d="M50 8v21M5 46v20m90-20v20" stroke="#26486b" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="50" cy="9" r="8"/><rect x="9" y="23" width="82" height="66" rx="17"/>
+      <g fill="#193954"><circle cx="32" cy="49" r="7"/><circle cx="68" cy="49" r="7"/></g>
+      <path d="M35 66q15 16 30 0" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/>`
+  };
+  return `<svg class="paper-art" viewBox="0 0 100 100" fill="${fill}" aria-hidden="true">${designs[item]}</svg>`;
+}
+
+function sizeSample(size, item = "kite") {
+  return `<span class="size-sample ${size}">${paperArt(item)}</span>`;
+}
+
+function flag(color) {
+  return `<svg class="camp-icon ${color}" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M17 11v81" stroke="#30516b" stroke-width="7" stroke-linecap="round"/>
+    <path fill="currentColor" d="M20 15C45 0 61 31 92 14v46C61 77 45 46 20 61Z"/>
+    <circle cx="17" cy="10" r="7" fill="#f6b634"/></svg>`;
+}
+
+function rocket(color) {
+  return `<svg class="camp-icon ${color}" viewBox="0 0 100 100" aria-hidden="true">
+    <g transform="rotate(40 50 50)"><path fill="#ff993a" d="M38 73Q37 88 50 100 63 88 62 73Z"/>
+    <path fill="#355172" d="M37 43Q14 52 18 85l21-16h22l21 16Q86 52 63 43Z"/>
+    <path fill="currentColor" d="M50 1Q18 25 34 75h32Q82 25 50 1"/>
+    <circle cx="50" cy="36" r="11" fill="#205388" stroke="white" stroke-width="4"/>
+    <path stroke="#ffffffa0" stroke-width="5" d="M34 63h32"/></g></svg>`;
+}
+
+function campSky(time) {
+  const sky = { morning: "#ffb16a", afternoon: "#60c9f4", night: "#353579" }[time];
+  return `<svg class="camp-icon" viewBox="0 0 100 100" aria-hidden="true">
+    <rect width="100" height="100" rx="20" fill="${sky}"/>
+    ${time === "night" ? '<path fill="#fff2ac" d="M63 12a23 23 0 1 0 18 32Q53 45 63 12M22 19l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>' :
+      `<circle cx="50" cy="${time === "morning" ? 68 : 29}" r="22" fill="#ffeb59" stroke="#fff4ad" stroke-width="4"/>`}
+    <path fill="#238777" d="M0 59Q32 57 72 82L89 98H18Q0 97 0 80Z"/>
+    <path fill="${time === "night" ? "#14605e" : "#75bf56"}" d="M100 58Q64 59 13 98L20 100H80Q100 100 100 80Z"/>
+  </svg>`;
+}
+
+function hidingSpot(position, friend = "🐰") {
+  return `<span class="hideout ${position}"><span>${friend}</span></span>`;
+}
+
+function clockFace(hour) {
+  return `<svg class="camp-icon" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="45" r="40" fill="#fff" stroke="#158a83" stroke-width="8"/>
+    <path d="M50 45V13" stroke="#224669" stroke-width="6" stroke-linecap="round"/>
+    <path d="M50 45V23" transform="rotate(${hour * 30} 50 45)" stroke="#f26848" stroke-width="8" stroke-linecap="round"/>
+    <rect x="13" y="70" width="74" height="30" rx="10" fill="#224669"/>
+    <text x="50" y="94" text-anchor="middle" font-size="26" fill="white">${hour}:00</text></svg>`;
+}
+
 function tableware(item, color = "teal") {
   const fill = { teal: "#15ac9c", red: "#f74e54", blue: "#3081ed", yellow: "#ffd428" }[color];
   const shapes = {
@@ -356,7 +449,12 @@ function illustration(key) {
   return `<img src="images/${key}.svg" alt="" />`;
 }
 
-function picture(key) {
+function picture(key, script) {
+  if (script === missions["beginner-clock"] && ["seven", "eight", "nine"].includes(key)) return clockFace(pictureWords[key].art);
+  if (script === missions["beginner-space"] && ["green", "pink", "purple"].includes(key)) return rocket(key);
+  if (script === missions["beginner-fair"] && ["four", "five", "six"].includes(key)) {
+    return `<span class="coins">${"<span></span>".repeat(Number(pictureWords[key].art))}</span>`;
+  }
   if (["desk", "mom", "dad"].includes(key)) return illustration(key);
   return pictureWords[key].art;
 }
@@ -375,8 +473,8 @@ function playMissionAudio([clip, ...rest]) {
 
 function finishedPicture(id, view) {
   const [first, second, third] = view.picked;
-  const a = picture(first);
-  const b = second ? picture(second) : "";
+  const a = picture(first, missions[id]);
+  const b = second ? picture(second, missions[id]) : "";
   switch (id) {
     case "starter-animals":
       return `<span class="dressed">${a}<i class="scarf ink-${second}"></i></span>`;
@@ -390,6 +488,23 @@ function finishedPicture(id, view) {
       return `<span class="tray">${b.repeat(Number(a))}</span>`;
     case "starter-farm":
       return `<span class="herd">${`<span>${a}</span>`.repeat(Number(b))}</span>`;
+    case "starter-tiny":
+      return `<span class="herd tiny-pals">${`<span>${b}</span>`.repeat(Number(a))}</span>`;
+    case "starter-supplies":
+      return `<span class="friends-pair pencil-case">${b.repeat(Number(a))}</span>`;
+    case "starter-show":
+      return `<span class="toy-set">${paperArt(first, second).repeat(third ? Number(picture(third)) : 1)}</span>`;
+    case "beginner-sizes":
+      return sizeSample(second, first);
+    case "beginner-race":
+      return `<span class="podium">${["second", "first", "third"].map(place =>
+        `<span class="${place}">${place === second ? a : ""}<b>${picture(place)}</b></span>`).join("")}</span>`;
+    case "beginner-fair":
+      return `<span class="delivery">${a} ${b}${third ? `<small>→ ${picture(third)}</small>` : ""}</span>`;
+    case "beginner-hide":
+      return hidingSpot(second, a);
+    case "beginner-space":
+      return `<span class="delivery">${a} → ${b}${third ? `<small>${"🎁".repeat(Number(picture(third)))}</small>` : ""}</span>`;
     case "starter-garden":
       return `<span class="friends-pair">${a}🧺${b}</span>`;
     case "starter-table":
@@ -411,6 +526,12 @@ function finishedPicture(id, view) {
     case "beginner-weather":
       return `<span class="forecast">${b}</span>${a}`;
     case "beginner-feelings":
+    case "starter-flags":
+    case "starter-camp":
+    case "starter-crafts":
+    case "beginner-campus":
+    case "beginner-clock":
+    case "beginner-dayparts":
     case "starter-hello":
       return `<span class="friends-pair">${a}${b}</span>`;
     default:
@@ -442,14 +563,14 @@ function missionScene(view, lesson, script) {
   else if (view.mode === "solved" || view.mode === "demo") display = finishedPicture(lesson.mission, view);
   else if (view.picked) {
     display = Array.from({ length: view.slots || view.picked.length }, (_, i) =>
-      `<span class="slot ${i === view.picked.length ? "current" : ""}">${view.picked[i] ? picture(view.picked[i]) : "?"}</span>`).join("<i>›</i>");
+      `<span class="slot ${i === view.picked.length ? "current" : ""}">${view.picked[i] ? picture(view.picked[i], script) : "?"}</span>`).join("<i>›</i>");
   } else if (view.focus) {
-    display = picture(view.focus);
+    display = picture(view.focus, script);
     if (lesson.mission === "beginner-room" && script.models[view.focus]) display = `<span class="on-top">⚽</span>${display}`;
     if (script.count && ["say", "model"].includes(view.mode)) display = `<span class="shell-group">${"🐚".repeat(Number(display))}</span>`;
   }
   if (board) {
-    const spot = key => `<button class="spot ${key} ${view.reveal && view.hint === key ? "suggested" : ""}" data-act="${key}" aria-label="${pictureWords[key].meaning}">${board === "sea" ? picture(key) : ""}</button>`;
+    const spot = key => `<button class="spot ${key} ${view.reveal && view.hint === key ? "suggested" : ""}" data-act="${key}" aria-label="${pictureWords[key].meaning}">${board === "sea" || board === "sky-map" ? picture(key) : ""}</button>`;
     let actor = view.options.map(spot).join("");
     if (board === "body") actor = `<div class="body-map">${guga}${actor}</div>`;
     if (board === "nature") actor += `<span class="flying ${view.picked.at(-1) || ""}">🐦</span>`;
@@ -468,8 +589,10 @@ function missionChoices(view, script) {
     if (view.mode === "share") label = pictureWords[key].meaning;
     if (key === "hello" && view.mode !== "learn") label = "问好";
     if (key === "bye" && view.mode !== "learn") label = "道别";
-    let art = collect ? (view.round === 4 ? "⭐" : "🐚") : picture(key);
+    let art = collect ? (view.round === 4 ? "⭐" : "🐚") : picture(key, script);
     if (script === missions["beginner-positions"] && view.picked?.length) art = boxPicture(key, picture(view.picked[0]));
+    if (script === missions["beginner-hide"] && view.picked?.length) art = hidingSpot(key, picture(view.picked[0]));
+    if (script === missions["beginner-sizes"] && view.picked?.length) art = sizeSample(key, view.picked[0]);
     return `<button data-act="${key}" aria-label="${collect ? art : pictureWords[key].meaning}" class="${selected ? "selected" : ""} ${highlight ? "suggested" : ""}">
       <span>${art}</span>${label ? `<b>${label}</b>` : ""}${view.learned?.includes(key) ? "<i>✓</i>" : ""}
     </button>`;

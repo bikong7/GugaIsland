@@ -18,7 +18,11 @@ function missionAudioPath(clip) {
     "circle", "square", "triangle", "hat", "shirt", "socks", "pear", "banana", "orange", "bus", "train", "boat",
     "park", "zoo", "shop", "monkey", "bear", "elephant", "in", "on", "under", "balloon", "candle", "gift",
     "cow", "pig", "duck", "carrot", "corn", "tomato", "cup", "bowl", "spoon", "fish", "crab", "whale",
-    "soup", "salad", "pizza", "run", "jump", "swim", "paint", "sing", "dance", "left", "right", "up"
+    "soup", "salad", "pizza", "run", "jump", "swim", "paint", "sing", "dance", "left", "right", "up",
+    "green", "pink", "purple", "ant", "bee", "snail", "tent", "map", "lamp", "moon", "star", "rocket",
+    "morning", "afternoon", "night", "pack", "cook", "hike", "beside", "behind", "between",
+    "pencil", "ruler", "eraser", "cut", "fold", "glue", "ear", "nose", "mouth", "kite", "crown", "robot",
+    "classroom", "gym", "library", "small", "medium", "large", "first", "second", "third", "badge", "card", "sticker"
   ];
   if (/^[a-z]+$/.test(clip) && !newWords.includes(clip)) return `audio/${clip}.wav`;
   return `audio/missions/${voiceId(clip)}.mp3`;

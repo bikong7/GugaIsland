@@ -359,6 +359,19 @@ dialog:has(.lesson-game) { width: min(570px, 95%); padding: 20px 24px 26px; max-
 .sticker.square { border-radius: 10%; }
 .sticker.triangle { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .toy-box { width: 1.15em; vertical-align: middle; }
+.camp-icon { width: 1.1em; height: 1.1em; vertical-align: middle; }
+.camp-icon.green { color: #22ac56; }
+.camp-icon.pink { color: #ff75ab; }
+.camp-icon.purple { color: #8d51d5; }
+.hideout { display: inline-block; position: relative; width: 1.92em; height: 1.12em; vertical-align: middle; }
+.hideout > span { position: absolute; left: 50%; top: 39%; transform: translate(-50%, -50%); font-size: .55em; line-height: 1; }
+.hideout::after, .hideout.between::before { content: ''; position: absolute; bottom: 0; right: 0; width: 38%; height: 83%; background: url('images/tent.svg') center bottom/contain no-repeat; }
+.hideout.beside > span { left: 19%; top: 66%; }
+.hideout.beside::after { width: 60%; }
+.hideout.behind > span { top: 26%; }
+.hideout.behind::after { width: 100%; }
+.hideout.between::before { left: 0; }
+.hideout.between > span { top: 62%; font-size: .46em; }
 .tableware { width: 1.1em; vertical-align: middle; }
 .tableware path:last-child { fill: none; stroke: #ffffffa6; stroke-width: 5; stroke-linecap: round; }
 .sunhat { position: absolute; left: 21%; top: -1%; width: 58%; height: 30%; border-radius: 50% 50% 10% 10% / 90% 90% 10% 10%; box-shadow: inset -8px -6px #17324b12, inset 7px 4px #ffffff42; }
@@ -398,6 +411,7 @@ dialog:has(.lesson-game) { width: min(570px, 95%); padding: 20px 24px 26px; max-
 .mission-scene.forest { background-image: url('images/forest.svg'); }
 .mission-scene.beach { background-image: url('images/postcard.svg'); }
 .mission-scene.ocean { background-image: url('images/ocean.svg'); }
+.mission-scene.space { background-image: url('images/space.svg'); }
 .mission-scene .guide { width: 25%; align-self: flex-end; margin-bottom: 5%; filter: drop-shadow(0 6px 0 #2447631c); }
 .mission-picture, .route { display: flex; justify-content: center; align-items: center; background: #ffffffed; border-radius: 24px; color: #185374; font: 900 clamp(40px, 13vw, 78px)/1.12 var(--round); padding: 3%; position: relative; min-width: 25%; min-height: 57%; box-shadow: 0 5px #284d601a; }
 .mission-picture::before { content: ''; position: absolute; left: -8px; top: 58%; border: 10px solid transparent; border-top-color: white; transform: rotate(-32deg); }
@@ -409,10 +423,14 @@ dialog:has(.lesson-game) { width: min(570px, 95%); padding: 20px 24px 26px; max-
 .mission-scene .scarf { position: absolute; height: .44em; width: 76%; left: 50%; bottom: -.16em; transform: translateX(-50%); border-radius: .22em; box-shadow: inset 0 -3px #17324b28; }
 .scarf::before { position: absolute; content: ''; right: 12%; top: 40%; background: inherit; width: 24%; height: 170%; border-radius: 15%; transform: rotate(-20deg); }
 .toy-set, .tray, .friends-pair { font-size: .66em; white-space: nowrap; }
+.friends-pair img, .delivery img { height: 1.1em; vertical-align: middle; }
+.delivery { font-size: .62em; white-space: nowrap; }
+.delivery small { display: block; font-size: .68em; margin-top: .18em; }
 .party-set { font-size: .5em; white-space: nowrap; }
 .tray { padding: 0 5px 4px; border-bottom: 7px solid #b07547; border-radius: 12px; }
 .shell-group { display: grid; grid-template-columns: repeat(5, auto); font-size: .45em; gap: 5px; }
 .herd { display: grid; grid-template-columns: repeat(3, 1fr); font-size: .53em; gap: 3px; }
+.herd.tiny-pals { font-size: .42em; }
 .can, .cannot { position: relative; margin: 0 .12em; }
 .can::after, .cannot::after { position: absolute; bottom: -.15em; right: -.15em; width: 1.4em; line-height: 1.4; font-size: .5em; border-radius: 50%; color: white; }
 .can::after { content: '✓'; background: #008668; }
@@ -441,11 +459,12 @@ dialog:has(.extras > :nth-child(4)) { max-width: 95%; }
 .picture-options button.selected { background: #d0f5e6; border-color: #008875; box-shadow: 0 4px #008875; }
 .suggested { outline: 4px solid #007865; outline-offset: 1px; }
 @media (hover: hover) { .picture-options button:hover { transform: translateY(-3px); } }
-.mission-scene.body, .mission-scene.nature, .mission-scene.sea { aspect-ratio: 1.85; }
-.sea .spot { display: grid; place-items: center; width: 26%; aspect-ratio: 1; font-size: clamp(34px, 11vw, 72px); line-height: 1; background-color: #ffffffa8; }
-.sea .spot:nth-child(1) { left: 17%; top: 62%; }
-.sea .spot:nth-child(2) { left: 49%; top: 42%; }
-.sea .spot:nth-child(3) { left: 82%; top: 58%; }
+.mission-scene:is(.body, .nature, .sea, .sky-map) { aspect-ratio: 1.85; }
+:is(.sea, .sky-map) .spot { display: grid; place-items: center; width: 26%; aspect-ratio: 1; font-size: clamp(34px, 11vw, 72px); line-height: 1; background-color: #ffffffa8; }
+:is(.sea, .sky-map) .spot:nth-child(1) { left: 17%; top: 62%; }
+:is(.sea, .sky-map) .spot:nth-child(2) { left: 49%; top: 42%; }
+:is(.sea, .sky-map) .spot:nth-child(3) { left: 82%; top: 58%; }
+.sky-map .spot { background-color: #5960af88; border-style: dotted; }
 .sea-chart { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(3, 1fr); gap: 4px; background: #459dbf; padding: 5px; border-radius: 20px; aspect-ratio: 2.3; font-size: clamp(22px, 7.8vw, 44px); line-height: 1; }
 .sea-chart span { display: grid; place-items: center; background: #c6f4fa; border-radius: 12px; }
 .sea-chart span:empty { background: #93e3f0; }

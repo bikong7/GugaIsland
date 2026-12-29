@@ -192,6 +192,110 @@ const missions = {
     models: { fish: ["It's a fish.", "这是一条鱼。"], crab: ["It's a crab.", "这是一只螃蟹。"], whale: ["It's a whale.", "这是一头鲸。"] },
     family: "用英语描述一张照片，让家人猜猜你拍到了谁。"
   },
+  "starter-flags": {
+    title: "海边彩旗队", success: "小旗送到朋友手里啦！", scene: "beach", goal: "听懂海洋朋友要哪种颜色的旗子",
+    story: "海底照片洗好啦！小鱼、螃蟹和鲸要举着彩旗来合影。先点亮三种新颜色，再听谁想要哪面旗子。",
+    steps: [["谁要旗子？", "fish crab whale"], ["要什么颜色？", "green pink purple"]],
+    cues: [
+      ["The crab wants a green flag.", "crab green"],
+      ["The fish wants a green flag.", "fish green"], ["The crab wants a pink flag.", "crab pink"], ["The whale wants a purple flag.", "whale purple"],
+      ["A pink flag for the fish, please.", "fish pink"], ["A purple flag for the crab, please.", "crab purple"], ["A green flag for the whale, please.", "whale green"]
+    ],
+    question: "What color is the flag?", say: "说说这面小旗是什么颜色的",
+    models: { green: ["It's green.", "它是绿色的。"], pink: ["It's pink.", "它是粉色的。"], purple: ["It's purple.", "它是紫色的。"] },
+    family: "用英语说出旗子的颜色，请家人找出那面旗。"
+  },
+  "starter-tiny": {
+    title: "草丛观察员", success: "观察记录填好啦，再数一数吧！", scene: "forest", goal: "听懂七到九的数量和小动物名称",
+    story: "去露营的路上，咕嘎在草丛里发现了好多小家伙。点亮三张图，听听它们叫什么。再帮咕嘎记下看到了几只、是哪种小动物。",
+    steps: [["看到了几只？", "seven eight nine"], ["是哪种小动物？", "ant bee snail"]],
+    cues: [
+      ["I see seven snails.", "seven snail"],
+      ["I see seven ants.", "seven ant"], ["I see eight bees.", "eight bee"], ["I see nine snails.", "nine snail"],
+      ["Can you find seven bees?", "seven bee"], ["Can you find eight snails?", "eight snail"], ["Can you find nine ants?", "nine ant"]
+    ],
+    question: "What did you find?", say: "看图告诉咕嘎，你发现了什么",
+    models: { ant: ["I found an ant.", "我发现了一只蚂蚁。"], bee: ["I found a bee.", "我发现了一只蜜蜂。"], snail: ["I found a snail.", "我发现了一只蜗牛。"] },
+    family: "说说你发现了什么，让家人找出这只小动物。"
+  },
+  "starter-camp": {
+    title: "露营装备站", success: "装备都领好啦！", scene: "forest", goal: "听懂谁带了哪件露营装备",
+    story: "终于到营地啦！兔兔、猫头鹰和多多都带了装备。先点亮三件装备，再听一听，把装备和主人配成一对。",
+    steps: [["谁带来的？", "rabbit owl dolphin"], ["带了什么？", "tent map lamp"]],
+    cues: [
+      ["Owl has a tent.", "owl tent"],
+      ["Rabbit has a tent.", "rabbit tent"], ["Owl has a map.", "owl map"], ["Dolphin has a lamp.", "dolphin lamp"],
+      ["This is Rabbit's map.", "rabbit map"], ["This is Owl's lamp.", "owl lamp"], ["This is Dolphin's tent.", "dolphin tent"]
+    ],
+    question: "What do you have?", say: "轮到你了，说说你带了什么",
+    models: { tent: ["I have a tent.", "我有一顶帐篷。"], map: ["I have a map.", "我有一张地图。"], lamp: ["I have a lamp.", "我有一盏灯。"] },
+    family: "说出你带的装备，请家人帮你找出来。"
+  },
+  "starter-sky": {
+    title: "星空观测站", success: "望远镜对准啦！", scene: "space", goal: "按观测指令依次找到两到三个目标",
+    story: "天黑啦，帐篷外的夜空真美！点亮月亮、星星和火箭。听完咕嘎的指令，再按顺序点亮夜空里的目标。最后一次要找三个哦！",
+    board: "sky-map", steps: [["先看哪里？", "moon star rocket"], ["接着看哪里？", "moon star rocket"], ["最后看哪里？", "moon star rocket"]],
+    cues: [
+      ["Look at the star, then the rocket.", "star rocket"],
+      ["Look at the star, then the moon.", "star moon"], ["Look at the rocket, then the star.", "rocket star"], ["Look at the moon, then the rocket.", "moon rocket"],
+      ["First the rocket, then the moon, then the star.", "rocket moon star"], ["First the star, then the rocket, then the moon.", "star rocket moon"], ["First the moon, then the star, then the rocket.", "moon star rocket"]
+    ],
+    question: "What can you see?", say: "说说你在望远镜里看见了什么",
+    models: { moon: ["I can see the moon.", "我看见了月亮。"], star: ["I can see a star.", "我看见了一颗星星。"], rocket: ["I can see a rocket.", "我看见了一枚火箭。"] },
+    family: "描述你看见的东西，让家人找出那张图。"
+  },
+  "starter-supplies": {
+    title: "装好文具盒", success: "文具带齐啦！", scene: "room", goal: "听懂要带几件、哪种文具",
+    story: "露营回来，学校要办开放日啦！先点亮三样文具。再听咕嘎念清单，先选数量，再把文具装进文具盒。",
+    steps: [["要带几件？", "one two three"], ["是哪种文具？", "pencil ruler eraser"]],
+    cues: [
+      ["One eraser, please.", "one eraser"],
+      ["One pencil, please.", "one pencil"], ["Two erasers, please.", "two eraser"], ["Three rulers, please.", "three ruler"],
+      ["Pack one ruler.", "one ruler"], ["Pack two pencils.", "two pencil"], ["Pack three erasers.", "three eraser"]
+    ],
+    question: "What do you have?", say: "打开文具盒，说说你有什么",
+    models: { pencil: ["I have a pencil.", "我有一支铅笔。"], ruler: ["I have a ruler.", "我有一把尺子。"], eraser: ["I have an eraser.", "我有一块橡皮。"] },
+    family: "用英语说出一样文具，请家人找出来。"
+  },
+  "starter-crafts": {
+    title: "手工小课堂", success: "小纸片变好啦！", scene: "room", goal: "听懂剪、折、粘的指令和对应的图形",
+    story: "咕嘎要做一幅拼贴画。先点图学会剪、折、粘三个动作。再听老师的口令，选动作，找图形。在屏幕上点一点就好。",
+    steps: [["要做什么动作？", "cut fold glue"], ["哪种图形？", "circle square triangle"]],
+    cues: [
+      ["Fold the circle.", "fold circle"],
+      ["Cut out the circle.", "cut circle"], ["Fold the square.", "fold square"], ["Glue the triangle here.", "glue triangle"],
+      ["Can you cut out the square?", "cut square"], ["Can you fold the triangle?", "fold triangle"], ["Can you glue the circle here?", "glue circle"]
+    ],
+    question: "What should I do?", say: "你当小老师，告诉咕嘎该怎么做",
+    models: { cut: ["Cut it out.", "把它剪下来。"], fold: ["Fold it in half.", "把它对折。"], glue: ["Glue it here.", "把它粘在这里。"] },
+    family: "你用英语发口令，请家人用手比划动作。"
+  },
+  "starter-face": {
+    title: "机器人醒醒", success: "机器人收到信号啦！", scene: "room", goal: "按两步或三步口令依次指出五官",
+    story: "纸做的小机器人睡着了！先点亮耳朵、鼻子和嘴巴。再听唤醒口令，在机器人的脸上按顺序点一遍。最后一次要点三个地方哦！",
+    board: "face", steps: [["先点哪里？", "ear nose mouth"], ["接着点哪里？", "ear nose mouth"], ["最后点哪里？", "ear nose mouth"]],
+    cues: [
+      ["Tap the ear, then the mouth.", "ear mouth"],
+      ["Tap the ear, then the nose.", "ear nose"], ["Tap the nose, then the mouth.", "nose mouth"], ["Tap the mouth, then the ear.", "mouth ear"],
+      ["First the ear, then the mouth, then the nose.", "ear mouth nose"], ["First the mouth, then the nose, then the ear.", "mouth nose ear"], ["First the nose, then the ear, then the mouth.", "nose ear mouth"]
+    ],
+    question: "What's this?", say: "指一指自己的五官，再说出来",
+    models: { ear: ["It's my ear.", "这是我的耳朵。"], nose: ["It's my nose.", "这是我的鼻子。"], mouth: ["It's my mouth.", "这是我的嘴巴。"] },
+    family: "说出一个部位，请家人指一指自己的脸。"
+  },
+  "starter-show": {
+    title: "彩纸作品展", success: "作品摆上展台啦！", scene: "room", goal: "听懂作品的名称和颜色，最后再加上数量",
+    story: "手工作品要上展台啦！点亮风筝、王冠和机器人。听听要摆哪件作品、什么颜色。最后一关还要选出摆几件。",
+    steps: [["摆哪种作品？", "kite crown robot"], ["什么颜色？", "red blue yellow"], ["一共摆几件？", "one two three"]],
+    cues: [
+      ["Show me the red crown.", "crown red"],
+      ["Show me the red kite.", "kite red"], ["Show me the blue crown.", "crown blue"], ["Show me the yellow robot.", "robot yellow"],
+      ["We need two blue kites.", "kite blue two"], ["We need three yellow crowns.", "crown yellow three"], ["We need one red robot.", "robot red one"]
+    ],
+    question: "What did you make?", say: "向来看展览的朋友介绍你的作品",
+    models: { kite: ["I made a kite.", "我做了一只风筝。"], crown: ["I made a crown.", "我做了一顶王冠。"], robot: ["I made a robot.", "我做了一个机器人。"] },
+    family: "说出你做的作品，请家人找出对应的图。"
+  },
   "beginner-actions": {
     title: "跟着教练动", success: "口令全对，跟着做一遍吧！", scene: "forest", goal: "听懂连续两步和三步动作口令",
     story: "多多教练在操场等你。点亮动作，跟着做一做。听完口令，再按顺序点动作，最后要连做三个哦。",
@@ -399,6 +503,110 @@ const missions = {
     question: "Which way should I go?", say: "你来当船长，告诉咕嘎往哪儿走",
     models: { left: ["Go left.", "向左走。"], right: ["Go right.", "向右走。"], up: ["Go up.", "向上走。"] },
     family: "用英语发出方向指令，请家人找出箭头。"
+  },
+  "beginner-dayparts": {
+    title: "营地的一天", success: "活动排到合适的时间啦！", scene: "forest", goal: "听懂活动是在早上、下午还是夜里",
+    story: "咕嘎要给营地排活动。先点亮三幅天空图，看看是早上、下午还是夜里。听听朋友们的安排，先选活动，再选时间。",
+    steps: [["要做什么？", "run paint sing"], ["在什么时候？", "morning afternoon night"]],
+    cues: [
+      ["I paint in the morning.", "paint morning"],
+      ["I run in the morning.", "run morning"], ["I paint in the afternoon.", "paint afternoon"], ["I sing at night.", "sing night"],
+      ["In the afternoon, I run.", "run afternoon"], ["At night, I paint.", "paint night"], ["In the morning, I sing.", "sing morning"]
+    ],
+    question: "When do you play?", say: "看天空图，说说你什么时候玩",
+    models: { morning: ["I play in the morning.", "我早上玩。"], afternoon: ["I play in the afternoon.", "我下午玩。"], night: ["I play at night.", "我夜里玩。"] },
+    family: "用英语说一个时间段，让家人选出那时的天空。"
+  },
+  "beginner-clock": {
+    title: "整点出发啦", success: "闹钟设好啦！", scene: "forest", goal: "听懂营地活动和七点、八点、九点这三个整点",
+    story: "明早有三件事要做。先点图学一学，再听计划，选出活动和对应的钟面。长针指着十二，短针指着几就是几点。",
+    steps: [["要做哪件事？", "pack cook hike"], ["几点开始？", "seven eight nine"]],
+    cues: [
+      ["I cook at seven o'clock.", "cook seven"],
+      ["I pack my bag at seven o'clock.", "pack seven"], ["I cook at eight o'clock.", "cook eight"], ["I hike at nine o'clock.", "hike nine"],
+      ["At eight, I pack my bag.", "pack eight"], ["At nine, I cook.", "cook nine"], ["At seven, I hike.", "hike seven"]
+    ],
+    question: "What do you do at camp?", say: "看图说说你在营地做什么",
+    models: { pack: ["I pack my bag.", "我收拾背包。"], cook: ["I cook.", "我做饭。"], hike: ["I hike.", "我去徒步。"] },
+    family: "说一件你在营地做的事，让家人选图或做动作。"
+  },
+  "beginner-hide": {
+    title: "帐篷躲猫猫", success: "找到啦，藏得真巧！", scene: "forest", goal: "听懂帐篷旁边、后面和两顶帐篷之间的区别",
+    story: "朋友们在营地玩躲猫猫。先看看兔兔躲在帐篷旁边、后面，还是两顶帐篷之间。再听线索，先找朋友，再选藏身的地方。",
+    steps: [["要找谁？", "rabbit owl dolphin"], ["藏在哪儿？", "beside behind between"]],
+    cues: [
+      ["Rabbit is between the tents.", "rabbit between"],
+      ["Rabbit is beside the tent.", "rabbit beside"], ["Owl is behind the tent.", "owl behind"], ["Dolphin is between the tents.", "dolphin between"],
+      ["Look behind the tent for Rabbit.", "rabbit behind"], ["Look between the tents for Owl.", "owl between"], ["Look beside the tent for Dolphin.", "dolphin beside"]
+    ],
+    question: "Where's Rabbit?", say: "看兔兔藏在哪儿，用英语告诉咕嘎",
+    models: { beside: ["Beside the tent.", "在帐篷旁边。"], behind: ["Behind the tent.", "在帐篷后面。"], between: ["Between the tents.", "在两顶帐篷之间。"] },
+    family: "说出兔兔的藏身处，请家人找出位置相同的图。"
+  },
+  "beginner-space": {
+    title: "星际快递站", success: "火箭抵达目的地啦！", scene: "space", goal: "听懂火箭颜色和目的星球，再听出礼物数量",
+    story: "咕嘎梦见自己成了星际快递员！先点亮三颗行星，再听指令，选对火箭的颜色和要去的星球。最后一关还要听清带几份礼物。",
+    steps: [["用哪种颜色的火箭？", "green pink purple"], ["飞往哪颗行星？", "Earth Mars Saturn"], ["要带几份礼物？", "one two three"]],
+    cues: [
+      ["Send the purple rocket to Mars.", "purple Mars"],
+      ["Send the green rocket to Earth.", "green Earth"], ["Send the pink rocket to Mars.", "pink Mars"], ["Send the purple rocket to Saturn.", "purple Saturn"],
+      ["Take the green rocket to Mars. Bring two gifts.", "green Mars two"], ["Take the pink rocket to Saturn. Bring three gifts.", "pink Saturn three"], ["Take the purple rocket to Earth. Bring one gift.", "purple Earth one"]
+    ],
+    question: "Where are you going?", say: "你来当宇航员，说出你的目的地",
+    models: { Earth: ["I'm going to Earth.", "我要去地球。"], Mars: ["I'm going to Mars.", "我要去火星。"], Saturn: ["I'm going to Saturn.", "我要去土星。"] },
+    family: "用英语说出目的星球，让家人帮你导航。"
+  },
+  "beginner-campus": {
+    title: "校园失物招领", success: "找到落下的文具啦！", scene: "room", goal: "听懂哪样文具落在了学校的哪个地方",
+    story: "开放日刚开始，失物招领处就收到了三样文具。先点亮校园里的三个地方。再听广播，选出找到的文具和发现它的地点。",
+    steps: [["找到了什么？", "pencil ruler eraser"], ["在哪里找到的？", "classroom gym library"]],
+    cues: [
+      ["I found a pencil in the gym.", "pencil gym"],
+      ["I found a pencil in the classroom.", "pencil classroom"], ["I found a ruler in the gym.", "ruler gym"], ["I found an eraser in the library.", "eraser library"],
+      ["In the library, I found a pencil.", "pencil library"], ["In the classroom, I found a ruler.", "ruler classroom"], ["In the gym, I found an eraser.", "eraser gym"]
+    ],
+    question: "Where are you?", say: "朋友来找你，告诉他你在哪里",
+    models: { classroom: ["I'm in the classroom.", "我在教室里。"], gym: ["I'm in the gym.", "我在体育馆里。"], library: ["I'm in the library.", "我在图书馆里。"] },
+    family: "用英语告诉家人你在哪里，请家人选图来找你。"
+  },
+  "beginner-sizes": {
+    title: "作品订制铺", success: "大小正合适！", scene: "room", goal: "听懂顾客想要哪件作品和哪个尺寸",
+    story: "作品展上来了好多顾客。每种作品都有小号、中号和大号。点一点，看看同样大的格子里作品有多大。再听顾客要什么、要多大。",
+    steps: [["想要哪件作品？", "kite crown robot"], ["要多大的？", "small medium large"]],
+    cues: [
+      ["A kite, please. A large one.", "kite large"],
+      ["A kite, please. A small one.", "kite small"], ["A crown, please. A medium one.", "crown medium"], ["A robot, please. A large one.", "robot large"],
+      ["I'd like a medium kite.", "kite medium"], ["I'd like a large crown.", "crown large"], ["I'd like a small robot.", "robot small"]
+    ],
+    question: "What size would you like?", say: "现在你是顾客，说出你想要的尺寸",
+    models: { small: ["A small one, please.", "请给我一个小号的。"], medium: ["A medium one, please.", "请给我一个中号的。"], large: ["A large one, please.", "请给我一个大号的。"] },
+    family: "说出你想要的尺寸，请家人找出大小合适的作品。"
+  },
+  "beginner-race": {
+    title: "小岛颁奖台", success: "奖牌颁给了正确的选手！", scene: "forest", goal: "听懂谁得了第一、第二或第三名",
+    story: "趣味运动会结束啦！点亮三枚奖牌，听听第一名、第二名、第三名怎么说。再听播报，先找选手，再给它颁奖。",
+    steps: [["是哪位选手？", "rabbit owl dolphin"], ["得了第几名？", "first second third"]],
+    cues: [
+      ["Owl came first.", "owl first"],
+      ["Rabbit came first.", "rabbit first"], ["Owl came second.", "owl second"], ["Dolphin came third.", "dolphin third"],
+      ["In second place, Rabbit!", "rabbit second"], ["In third place, Owl!", "owl third"], ["In first place, Dolphin!", "dolphin first"]
+    ],
+    question: "What place did you get?", say: "你也参加了比赛，看看奖牌，说说你得了第几名",
+    models: { first: ["I came first.", "我得了第一名。"], second: ["I came second.", "我得了第二名。"], third: ["I came third.", "我得了第三名。"] },
+    family: "报出自己的名次，让家人给你颁奖。"
+  },
+  "beginner-fair": {
+    title: "校园义卖会", success: "商品和零钱都对上啦！", scene: "room", goal: "听懂商品和价钱，最后再找出收礼人",
+    story: "开放日的最后一站是义卖会。点亮三样纪念品。听听要买什么，再数一数，选出正好的那一堆金币。最后一次还要把礼物送给朋友哦！",
+    steps: [["买哪样纪念品？", "badge card sticker"], ["付几枚金币？", "four five six"], ["送给谁？", "rabbit owl dolphin"]],
+    cues: [
+      ["The badge costs four coins.", "badge four"],
+      ["The badge costs five coins.", "badge five"], ["The card costs four coins.", "card four"], ["The sticker costs six coins.", "sticker six"],
+      ["The badge costs six coins. Give it to Rabbit.", "badge six rabbit"], ["The card costs five coins. Give it to Owl.", "card five owl"], ["The sticker costs four coins. Give it to Dolphin.", "sticker four dolphin"]
+    ],
+    question: "What would you like to buy?", say: "轮到你买纪念品了，试着礼貌地点单",
+    models: { badge: ["I'd like a badge, please.", "我想买一枚徽章。"], card: ["I'd like a card, please.", "我想买一张贺卡。"], sticker: ["I'd like a sticker, please.", "我想买一张贴纸。"] },
+    family: "用英语买一样纪念品，请家人当店员找货。"
   }
 };
 
