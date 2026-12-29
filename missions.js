@@ -88,6 +88,110 @@ const missions = {
     models: { ball: ["I have a ball.", "我有一个球。"], car: ["I have a car.", "我有一辆小汽车。"], doll: ["I have a doll.", "我有一个娃娃。"] },
     family: "说出你有什么玩具，请家人找出它。"
   },
+  "starter-shapes": {
+    title: "彩色贴纸坊", success: "新贴纸印好啦！", scene: "room", goal: "听懂图形和颜色，配出贴纸",
+    story: "玩具派对还缺几张彩色贴纸。点亮三种形状，再听听客人想要什么。先选形状，再给它涂上颜色吧！",
+    steps: [["要哪种形状？", "circle square triangle"], ["涂什么颜色？", "red blue yellow"]],
+    cues: [
+      ["Make the circle yellow.", "circle yellow"],
+      ["Make the circle red.", "circle red"], ["Make the square blue.", "square blue"], ["Make the triangle yellow.", "triangle yellow"],
+      ["A blue circle, please.", "circle blue"], ["A yellow square, please.", "square yellow"], ["A red triangle, please.", "triangle red"]
+    ],
+    question: "What shape is it?", say: "告诉客人，这是什么形状",
+    models: { circle: ["It's a circle.", "这是圆形。"], square: ["It's a square.", "这是正方形。"], triangle: ["It's a triangle.", "这是三角形。"] },
+    family: "用英语说出贴纸的形状，请家人来找。"
+  },
+  "starter-clothes": {
+    title: "整理小衣橱", success: "衣物找到主人啦！", scene: "room", goal: "听懂衣物是谁的",
+    story: "全家准备出门，衣服却混在一起了。点一点，认识三样衣物。听听是谁的，再选出那件衣物。",
+    steps: [["这是谁的？", "mom dad baby"], ["是哪样衣物？", "hat shirt socks"]],
+    cues: [
+      ["These are Mom's socks.", "mom socks"],
+      ["This is Mom's hat.", "mom hat"], ["This is Dad's shirt.", "dad shirt"], ["These are the baby's socks.", "baby socks"],
+      ["The shirt is Mom's.", "mom shirt"], ["The socks are Dad's.", "dad socks"], ["The hat is the baby's.", "baby hat"]
+    ],
+    question: "What are you wearing?", say: "假装穿戴好图里的衣物，说一说",
+    models: { hat: ["I'm wearing a hat.", "我戴着帽子。"], shirt: ["I'm wearing a shirt.", "我穿着衬衫。"], socks: ["I'm wearing socks.", "我穿着袜子。"] },
+    family: "说说你穿戴了什么，请家人找出那张图。"
+  },
+  "starter-fruit": {
+    title: "水果小摊", success: "水果装好啦！", scene: "forest", goal: "听懂要买几个、哪种水果",
+    story: "出门路过水果摊，咕嘎来帮忙啦！先点亮三种水果。再听客人的订单，选好数量和水果，看看装得对不对。",
+    steps: [["客人要几个？", "one two three"], ["要哪种水果？", "pear banana orange"]],
+    cues: [
+      ["One orange, please.", "one orange"],
+      ["One pear, please.", "one pear"], ["Two bananas, please.", "two banana"], ["Three oranges, please.", "three orange"],
+      ["I'd like one banana.", "one banana"], ["I'd like two oranges.", "two orange"], ["I'd like three pears.", "three pear"]
+    ],
+    question: "What would you like?", say: "现在你来买水果，记得说 please",
+    models: { pear: ["A pear, please.", "请给我一个梨。"], banana: ["A banana, please.", "请给我一根香蕉。"], orange: ["An orange, please.", "请给我一个橙子。"] },
+    family: "用英语买一种水果，请家人递给你。"
+  },
+  "starter-travel": {
+    title: "动物出游啦", success: "小乘客出发啦！", scene: "beach", goal: "听懂小动物坐哪种交通工具",
+    story: "动物朋友们要去旅行啦！点一点，听听三种交通工具的名字。再听车站广播，先找出小乘客，再看它坐了什么车，或是上了船。",
+    steps: [["哪位小乘客？", "cat dog bird"], ["它坐的是什么？", "bus train boat"]],
+    cues: [
+      ["The cat is on the boat.", "cat boat"],
+      ["The cat is on the bus.", "cat bus"], ["The dog is on the train.", "dog train"], ["The bird is on the boat.", "bird boat"],
+      ["I see a cat on the train.", "cat train"], ["I see a dog on the boat.", "dog boat"], ["I see a bird on the bus.", "bird bus"]
+    ],
+    question: "How do you get there?", say: "看图告诉朋友，你怎么去",
+    models: { bus: ["I go by bus.", "我坐公交车去。"], train: ["I go by train.", "我坐火车去。"], boat: ["I go by boat.", "我坐船去。"] },
+    family: "用英语说出你的出行方式，请家人帮你找车或船。"
+  },
+  "starter-farm": {
+    title: "农场点点名", success: "数对啦，大家都到齐了！", scene: "forest", goal: "听出农场动物和四到六的数量",
+    story: "咕嘎坐车来到了农场。先点亮三种动物，再听农场主点名。先选哪种动物，再选有几只，最后一起数一数。",
+    steps: [["哪种动物？", "cow pig duck"], ["一共有几只？", "four five six"]],
+    cues: [
+      ["I see five cows.", "cow five"],
+      ["I see four cows.", "cow four"], ["I see five pigs.", "pig five"], ["I see six ducks.", "duck six"],
+      ["There are six cows.", "cow six"], ["There are four pigs.", "pig four"], ["There are five ducks.", "duck five"]
+    ],
+    question: "What can you see?", say: "看图说说你在农场看到了什么",
+    models: { cow: ["I see a cow.", "我看见一头奶牛。"], pig: ["I see a pig.", "我看见一头小猪。"], duck: ["I see a duck.", "我看见一只鸭子。"] },
+    family: "用英语说出你看到的动物，请家人找出来。"
+  },
+  "starter-garden": {
+    title: "菜园丰收啦", success: "蔬菜装进篮子啦！", scene: "forest", goal: "听懂哪只动物收了什么蔬菜",
+    story: "农场的菜园丰收啦！奶牛、小猪和鸭子各带了一个篮子。点亮三种蔬菜，再听听谁的篮子里装了什么。",
+    steps: [["谁的篮子？", "cow pig duck"], ["装了什么？", "carrot corn tomato"]],
+    cues: [
+      ["The duck has a tomato.", "duck tomato"],
+      ["The cow has some corn.", "cow corn"], ["The pig has a tomato.", "pig tomato"], ["The duck has a carrot.", "duck carrot"],
+      ["A carrot for the pig, please.", "pig carrot"], ["A tomato for the cow, please.", "cow tomato"], ["Some corn for the duck, please.", "duck corn"]
+    ],
+    question: "What do you have?", say: "轮到你收菜了，说说篮子里有什么",
+    models: { carrot: ["I have a carrot.", "我有一根胡萝卜。"], corn: ["I have some corn.", "我有一些玉米。"], tomato: ["I have a tomato.", "我有一个西红柿。"] },
+    family: "说说你收到了什么，请家人找出这种蔬菜。"
+  },
+  "starter-table": {
+    title: "彩虹餐具店", success: "餐具的颜色配对啦！", scene: "room", goal: "听懂餐具名称和颜色",
+    story: "丰收大餐要开饭啦！点一点，认识三样餐具。听咕嘎说需要哪一样，先选餐具，再帮它挑对颜色。",
+    steps: [["需要哪样餐具？", "cup bowl spoon"], ["要什么颜色？", "red blue yellow"]],
+    cues: [
+      ["I need a yellow cup.", "cup yellow"],
+      ["I need a blue cup.", "cup blue"], ["I need a red bowl.", "bowl red"], ["I need a yellow spoon.", "spoon yellow"],
+      ["The spoon is blue.", "spoon blue"], ["The cup is red.", "cup red"], ["The bowl is yellow.", "bowl yellow"]
+    ],
+    question: "What do you need?", say: "看着图，向店员说出你需要的餐具",
+    models: { cup: ["I need a cup.", "我需要一个杯子。"], bowl: ["I need a bowl.", "我需要一个碗。"], spoon: ["I need a spoon.", "我需要一把勺子。"] },
+    family: "你当顾客，用英语请家人拿一样餐具。"
+  },
+  "starter-sea": {
+    title: "海底照相馆", success: "海底照片拍好啦！", scene: "ocean", goal: "按顺序找到两到三位海洋朋友",
+    story: "咕嘎带着相机潜到海底啦！先点亮三位海洋朋友。听完指令，按顺序点它们拍照。最后一轮要拍三张哦！",
+    board: "sea", steps: [["先拍谁？", "fish crab whale"], ["接着拍谁？", "fish crab whale"], ["最后拍谁？", "fish crab whale"]],
+    cues: [
+      ["Find the fish, then the crab.", "fish crab"],
+      ["Find the crab, then the fish.", "crab fish"], ["Find the fish, then the whale.", "fish whale"], ["Find the whale, then the crab.", "whale crab"],
+      ["First the fish, then the crab, then the whale.", "fish crab whale"], ["First the whale, then the fish, then the crab.", "whale fish crab"], ["First the crab, then the whale, then the fish.", "crab whale fish"]
+    ],
+    question: "What's in the photo?", say: "给朋友介绍你拍到的海洋动物",
+    models: { fish: ["It's a fish.", "这是一条鱼。"], crab: ["It's a crab.", "这是一只螃蟹。"], whale: ["It's a whale.", "这是一头鲸。"] },
+    family: "用英语描述一张照片，让家人猜猜你拍到了谁。"
+  },
   "beginner-actions": {
     title: "跟着教练动", success: "口令全对，跟着做一遍吧！", scene: "forest", goal: "听懂连续两步和三步动作口令",
     story: "多多教练在操场等你。点亮动作，跟着做一做。听完口令，再按顺序点动作，最后要连做三个哦。",
@@ -191,6 +295,110 @@ const missions = {
     question: "What can you see?", say: "告诉小鸟，你看到了什么",
     models: { tree: ["I can see a tree.", "我看见一棵树。"], flower: ["I can see a flower.", "我看见一朵花。"], sky: ["I can see the sky.", "我看见天空。"] },
     family: "你用英语描述风景，请家人来找。"
+  },
+  "beginner-places": {
+    title: "小岛售票员", success: "车船票选对啦！", scene: "beach", goal: "听懂目的地和出行方式",
+    story: "小岛售票处开门了！点亮三个地方，再听旅客的计划。先选他们要去的地方，再选车票或船票。",
+    steps: [["旅客去哪儿？", "park zoo shop"], ["怎么去？", "bus train boat"]],
+    cues: [
+      ["Let's go to the park by boat.", "park boat"],
+      ["Let's go to the park by bus.", "park bus"], ["Let's go to the zoo by train.", "zoo train"], ["Let's go to the shop by boat.", "shop boat"],
+      ["Take the train to the park.", "park train"], ["Take the boat to the zoo.", "zoo boat"], ["Take the bus to the shop.", "shop bus"]
+    ],
+    question: "Where are we going?", say: "轮到你带路了，说说我们要去哪儿",
+    models: { park: ["We're going to the park.", "我们要去公园。"], zoo: ["We're going to the zoo.", "我们要去动物园。"], shop: ["We're going to the shop.", "我们要去商店。"] },
+    family: "说出目的地，请家人找出我们要去的地方。"
+  },
+  "beginner-zoo": {
+    title: "动物最爱榜", success: "最爱的水果贴对啦！", scene: "forest", goal: "听懂动物喜欢什么，分清喜欢和不喜欢",
+    story: "动物园在做最爱水果榜。点亮三位动物朋友，听听它们喜欢什么水果。最后一关还会说不喜欢什么，仔细听哦！",
+    steps: [["说的是谁？", "monkey bear elephant"], ["它喜欢什么？", "pear orange banana"]],
+    cues: [
+      ["The monkey likes bananas.", "monkey banana"],
+      ["The monkey likes pears.", "monkey pear"], ["The bear likes oranges.", "bear orange"], ["The elephant likes bananas.", "elephant banana"],
+      ["The monkey likes oranges, not pears.", "monkey orange"], ["The bear doesn't like oranges. It likes bananas.", "bear banana"], ["The elephant likes pears, not bananas.", "elephant pear"]
+    ],
+    question: "What animals do you like?", say: "看看这张图，试着说你喜欢这种动物",
+    models: { monkey: ["I like monkeys.", "我喜欢猴子。"], bear: ["I like bears.", "我喜欢熊。"], elephant: ["I like elephants.", "我喜欢大象。"] },
+    family: "说说你喜欢哪种动物，请家人猜图。"
+  },
+  "beginner-positions": {
+    title: "玩具捉迷藏", success: "藏得再好也被你找到啦！", scene: "room", goal: "听懂玩具在盒子里、上面还是下面",
+    story: "玩具们和盒子玩起了捉迷藏。先点图看看球藏在哪儿。再听线索，找出玩具，选对它和盒子的位置。",
+    steps: [["找哪个玩具？", "ball car doll"], ["它藏在哪儿？", "in on under"]],
+    cues: [
+      ["The ball is under the box.", "ball under"],
+      ["The ball is in the box.", "ball in"], ["The car is on the box.", "car on"], ["The doll is under the box.", "doll under"],
+      ["Put the ball on the box.", "ball on"], ["Put the car under the box.", "car under"], ["Put the doll in the box.", "doll in"]
+    ],
+    question: "Where's the ball?", say: "试试不指图，用英语告诉咕嘎球在哪儿",
+    models: { in: ["It's in the box.", "它在盒子里。"], on: ["It's on the box.", "它在盒子上。"], under: ["It's under the box.", "它在盒子下面。"] },
+    family: "悄悄选个藏球的地方，用英语告诉家人。"
+  },
+  "beginner-birthday": {
+    title: "生日派对", success: "派对用品送到啦！", scene: "room", goal: "听懂谁需要什么，最后加上数量",
+    story: "今天是咕嘎的生日！点亮三样派对用品，再听谁需要什么，帮忙送过去。最后一次别忘了听清数量哦！",
+    steps: [["谁需要帮忙？", "rabbit owl dolphin"], ["要送什么？", "balloon candle gift"], ["需要几个？", "one two three"]],
+    cues: [
+      ["Rabbit needs a gift.", "rabbit gift"],
+      ["Rabbit needs a balloon.", "rabbit balloon"], ["Owl needs a candle.", "owl candle"], ["Dolphin needs a gift.", "dolphin gift"],
+      ["Give Rabbit two candles.", "rabbit candle two"], ["Give Owl three gifts.", "owl gift three"], ["Give Dolphin one balloon.", "dolphin balloon one"]
+    ],
+    question: "What do you need?", say: "轮到你布置派对了，说出你需要的东西",
+    models: { balloon: ["I need a balloon.", "我需要一个气球。"], candle: ["I need a candle.", "我需要一支蜡烛。"], gift: ["I need a gift.", "我需要一份礼物。"] },
+    family: "用英语请家人帮你找一样派对用品。"
+  },
+  "beginner-lunch": {
+    title: "农场小餐厅", success: "厨师收到你的菜单啦！", scene: "room", goal: "听懂菜名和做菜用的蔬菜",
+    story: "农场送来了新鲜蔬菜。今天咕嘎当厨师，你来帮忙记菜单。先选客人点的菜，再选做这道菜需要的蔬菜。",
+    steps: [["点了哪道菜？", "soup salad pizza"], ["要用哪种蔬菜？", "carrot corn tomato"]],
+    cues: [
+      ["I'd like corn soup.", "soup corn"],
+      ["I'd like tomato soup.", "soup tomato"], ["I'd like carrot salad.", "salad carrot"], ["I'd like corn pizza.", "pizza corn"],
+      ["Put a carrot in the soup.", "soup carrot"], ["Put some corn in the salad.", "salad corn"], ["Put a tomato on the pizza.", "pizza tomato"]
+    ],
+    question: "What would you like for lunch?", say: "现在你是客人，试着点一份午餐",
+    models: { soup: ["I'd like some soup.", "我想要一些汤。"], salad: ["I'd like some salad.", "我想要一些沙拉。"], pizza: ["I'd like some pizza.", "我想要一些披萨。"] },
+    family: "用英语点一道菜，请家人当服务员来上菜。"
+  },
+  "beginner-sports": {
+    title: "运动会报名", success: "会和不会，你都听清啦！", scene: "forest", goal: "区分能做和还不会做的动作",
+    story: "小岛运动会开始报名啦！点亮三个动作，听一听。每位选手都会说两件事，先选他会的，再选他还不会的。注意听，顺序会变哦！",
+    steps: [["选手会做什么？", "run jump swim"], ["还不会做什么？", "run jump swim"]],
+    cues: [
+      ["I can jump, but I can't swim yet.", "jump swim"],
+      ["I can run. I can't swim.", "run swim"], ["I can jump. I can't run.", "jump run"], ["I can swim. I can't jump.", "swim jump"],
+      ["I can't jump, but I can run.", "run jump"], ["I can't swim, but I can jump.", "jump swim"], ["I can't run, but I can swim.", "swim run"]
+    ],
+    question: "What can you do?", say: "假装你是图中的选手，说说你会什么",
+    models: { run: ["I can run.", "我会跑步。"], jump: ["I can jump.", "我会跳。"], swim: ["I can swim.", "我会游泳。"] },
+    family: "说一个你会做的动作，请家人找出对应的图。"
+  },
+  "beginner-hobbies": {
+    title: "兴趣小队", success: "活动地点记对啦！", scene: "forest", goal: "听懂喜欢做的事和活动地点",
+    story: "放学啦！朋友们想去不同的地方做喜欢的事。点亮三种活动，再听他们的计划，先选做什么，再选在哪里。",
+    steps: [["喜欢做什么？", "paint sing dance"], ["在哪里？", "home school park"]],
+    cues: [
+      ["I like to sing at school.", "sing school"],
+      ["I like to paint in the park.", "paint park"], ["I like to sing at home.", "sing home"], ["I like to dance at school.", "dance school"],
+      ["At school, I like to paint.", "paint school"], ["In the park, I like to sing.", "sing park"], ["At home, I like to dance.", "dance home"]
+    ],
+    question: "What do you like to do?", say: "看图说一句，再说说你自己的爱好",
+    models: { paint: ["I like to paint.", "我喜欢画画。"], sing: ["I like to sing.", "我喜欢唱歌。"], dance: ["I like to dance.", "我喜欢跳舞。"] },
+    family: "用英语说出一项爱好，让家人做动作或选图。"
+  },
+  "beginner-directions": {
+    title: "小船寻宝记", success: "小船到达藏宝点啦！", scene: "beach", goal: "听懂向左、向右、向上，按路线移动小船",
+    story: "海上藏着宝物！点亮三个箭头，听听方向。小船从海图下方出发，每按一次走一格。先听完指令，再指挥小船寻宝吧！",
+    steps: [["第一步往哪儿？", "left right up"], ["下一步呢？", "left right up"], ["最后一步呢？", "left right up"]],
+    cues: [
+      ["Go up. Then go left.", "up left"],
+      ["Go left. Then go up.", "left up"], ["Go up. Then go right.", "up right"], ["Go right. Then go up.", "right up"],
+      ["Go left, then up, then left again.", "left up left"], ["Go right, then up, then right again.", "right up right"], ["Go up, then left, then up again.", "up left up"]
+    ],
+    question: "Which way should I go?", say: "你来当船长，告诉咕嘎往哪儿走",
+    models: { left: ["Go left.", "向左走。"], right: ["Go right.", "向右走。"], up: ["Go up.", "向上走。"] },
+    family: "用英语发出方向指令，请家人找出箭头。"
   }
 };
 

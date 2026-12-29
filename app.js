@@ -12,7 +12,15 @@ const levelCatalog = {
         ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"].map((word, i) => ({ word, meaning: "一二三四五六七八九十"[i], art: String(i + 1) })) },
       { id: 6, title: "My Body", subtitle: "咕嘎模仿秀", reward: 3, mission: "starter-body", art: "👐", words: [{ word: "eye", meaning: "眼睛", art: "👁️" }, { word: "hand", meaning: "手", art: "✋" }, { word: "foot", meaning: "脚", art: "🦶" }] },
       { id: 7, title: "Food Time", subtitle: "动物野餐会", reward: 3, mission: "starter-food", art: "🍪", words: [{ word: "cake", meaning: "蛋糕", art: "🍰" }, { word: "rice", meaning: "米饭", art: "🍚" }, { word: "water", meaning: "水", art: "💧" }] },
-      { id: 8, title: "My Toys", subtitle: "玩具派对", reward: 4, mission: "starter-toys", art: "🧸", words: [{ word: "ball", meaning: "球", art: "⚽" }, { word: "car", meaning: "小汽车", art: "🚗" }, { word: "doll", meaning: "娃娃", art: "🪆" }] }
+      { id: 8, title: "My Toys", subtitle: "玩具派对", reward: 4, mission: "starter-toys", art: "🧸", words: [{ word: "ball", meaning: "球", art: "⚽" }, { word: "car", meaning: "小汽车", art: "🚗" }, { word: "doll", meaning: "娃娃", art: "🪆" }] },
+      { id: 9, title: "Shapes", subtitle: "彩色贴纸坊", reward: 3, mission: "starter-shapes", art: "🔷", words: [{ word: "circle", meaning: "圆形", art: sticker("circle") }, { word: "square", meaning: "正方形", art: sticker("square") }, { word: "triangle", meaning: "三角形", art: sticker("triangle") }] },
+      { id: 10, title: "Clothes", subtitle: "整理小衣橱", reward: 3, mission: "starter-clothes", art: "👚", words: [{ word: "hat", meaning: "帽子", art: "👒" }, { word: "shirt", meaning: "衬衫", art: "👕" }, { word: "socks", meaning: "袜子", art: "🧦" }] },
+      { id: 11, title: "Fruit", subtitle: "水果小摊", reward: 3, mission: "starter-fruit", art: "🧺", words: [{ word: "pear", meaning: "梨", art: "🍐" }, { word: "banana", meaning: "香蕉", art: "🍌" }, { word: "orange", meaning: "橙子", art: "🍊" }] },
+      { id: 12, title: "Travel", subtitle: "动物出游啦", reward: 4, mission: "starter-travel", art: "🚏", words: [{ word: "bus", meaning: "公交车", art: "🚌" }, { word: "train", meaning: "火车", art: "🚂" }, { word: "boat", meaning: "小船", art: "⛵" }] },
+      { id: 13, title: "On the Farm", subtitle: "农场点点名", reward: 3, mission: "starter-farm", art: "🚜", words: [{ word: "cow", meaning: "奶牛", art: "🐮" }, { word: "pig", meaning: "小猪", art: "🐷" }, { word: "duck", meaning: "鸭子", art: "🦆" }] },
+      { id: 14, title: "Veggies", subtitle: "菜园丰收啦", reward: 3, mission: "starter-garden", art: "🌽", words: [{ word: "carrot", meaning: "胡萝卜", art: "🥕" }, { word: "corn", meaning: "玉米", art: "🌽" }, { word: "tomato", meaning: "西红柿", art: "🍅" }] },
+      { id: 15, title: "Tableware", subtitle: "彩虹餐具店", reward: 3, mission: "starter-table", art: "🥣", words: [{ word: "cup", meaning: "杯子", art: tableware("cup") }, { word: "bowl", meaning: "碗", art: tableware("bowl") }, { word: "spoon", meaning: "勺子", art: tableware("spoon") }] },
+      { id: 16, title: "Sea Life", subtitle: "海底照相馆", reward: 4, mission: "starter-sea", art: "🐳", words: [{ word: "fish", meaning: "鱼", art: "🐠" }, { word: "crab", meaning: "螃蟹", art: "🦀" }, { word: "whale", meaning: "鲸", art: "🐋" }] }
     ],
     questions: [
       { prompt: "听一听，找出 cat", chinese: "小猫在哪里？", answer: "cat", options: [{ label: "cat", art: "🐱" }, { label: "dog", art: "🐶" }, { label: "bird", art: "🐦" }] },
@@ -20,7 +28,15 @@ const levelCatalog = {
       { prompt: "听一听，找出 mom", chinese: "妈妈是哪一个？", answer: "mom", options: [{ label: "dad", art: "👨" }, { label: "mom", art: "👩" }, { label: "baby", art: "👶" }] },
       { prompt: "听一听，找出 three", chinese: "数字 3 是哪一个？", answer: "three", options: [{ label: "one", art: "1️⃣" }, { label: "three", art: "3️⃣" }, { label: "two", art: "2️⃣" }] },
       { prompt: "听一听，找出 eye", chinese: "眼睛是哪一个？", answer: "eye", options: [{ label: "hand", art: "✋" }, { label: "foot", art: "🦶" }, { label: "eye", art: "👀" }] },
-      { prompt: "听一听，找出 ball", chinese: "球是哪一个？", answer: "ball", options: [{ label: "doll", art: "🪆" }, { label: "ball", art: "⚽" }, { label: "car", art: "🚗" }] }
+      { prompt: "听一听，找出 ball", chinese: "球是哪一个？", answer: "ball", options: [{ label: "doll", art: "🪆" }, { label: "ball", art: "⚽" }, { label: "car", art: "🚗" }] },
+      { prompt: "听一听，找出 square", chinese: "听一听，是哪种形状？", answer: "square", options: [{ label: "circle", art: sticker("circle") }, { label: "square", art: sticker("square") }, { label: "triangle", art: sticker("triangle") }] },
+      { prompt: "听一听，找出 socks", chinese: "听一听，是哪样衣物？", answer: "socks", options: [{ label: "socks", art: "🧦" }, { label: "hat", art: "👒" }, { label: "shirt", art: "👕" }] },
+      { prompt: "听一听，找出 pear", chinese: "听一听，买哪种水果？", answer: "pear", options: [{ label: "banana", art: "🍌" }, { label: "orange", art: "🍊" }, { label: "pear", art: "🍐" }] },
+      { prompt: "听一听，找出 train", chinese: "听一听，怎么去？", answer: "train", options: [{ label: "boat", art: "⛵" }, { label: "train", art: "🚂" }, { label: "bus", art: "🚌" }] },
+      { prompt: "听一听，找出 duck", chinese: "听一听，谁在农场里？", answer: "duck", options: [{ label: "duck", art: "🦆" }, { label: "pig", art: "🐷" }, { label: "cow", art: "🐮" }] },
+      { prompt: "听一听，找出 carrot", chinese: "听一听，收到了什么菜？", answer: "carrot", options: [{ label: "corn", art: "🌽" }, { label: "tomato", art: "🍅" }, { label: "carrot", art: "🥕" }] },
+      { prompt: "听一听，找出 spoon", chinese: "听一听，要拿哪样餐具？", answer: "spoon", options: [{ label: "bowl", art: tableware("bowl") }, { label: "spoon", art: tableware("spoon") }, { label: "cup", art: tableware("cup") }] },
+      { prompt: "听一听，找出 whale", chinese: "听一听，拍到谁了？", answer: "whale", options: [{ label: "fish", art: "🐠" }, { label: "crab", art: "🦀" }, { label: "whale", art: "🐋" }] }
     ]
   },
   beginner: {
@@ -35,7 +51,15 @@ const levelCatalog = {
       { id: 5, title: "My Day", subtitle: "修好小闹钟", reward: 3, mission: "beginner-day", art: "⏰", words: [{ word: "wake", meaning: "醒来", art: "🌅" }, { word: "eat", meaning: "吃", art: "🍽️" }, { word: "sleep", meaning: "睡觉", art: "😴" }] },
       { id: 6, title: "My Room", subtitle: "房间寻宝记", reward: 3, mission: "beginner-room", art: "🛏️", words: [{ word: "bed", meaning: "床", art: "🛏️" }, { word: "chair", meaning: "椅子", art: "🪑" }, { word: "desk", meaning: "书桌", art: "🖥️" }] },
       { id: 7, title: "Feelings", subtitle: "心情照相馆", reward: 3, mission: "beginner-feelings", art: "😄", words: [{ word: "happy", meaning: "开心的", art: "😄" }, { word: "sad", meaning: "难过的", art: "😢" }, { word: "tired", meaning: "累的", art: "🥱" }] },
-      { id: 8, title: "Nature", subtitle: "小鸟去旅行", reward: 4, mission: "beginner-nature", art: "🌳", words: [{ word: "tree", meaning: "树", art: "🌳" }, { word: "flower", meaning: "花", art: "🌸" }, { word: "sky", meaning: "天空", art: "🌤️" }] }
+      { id: 8, title: "Nature", subtitle: "小鸟去旅行", reward: 4, mission: "beginner-nature", art: "🌳", words: [{ word: "tree", meaning: "树", art: "🌳" }, { word: "flower", meaning: "花", art: "🌸" }, { word: "sky", meaning: "天空", art: "🌤️" }] },
+      { id: 9, title: "Places", subtitle: "小岛售票员", reward: 3, mission: "beginner-places", art: "🎟️", words: [{ word: "park", meaning: "公园", art: illustration("park") }, { word: "zoo", meaning: "动物园", art: illustration("zoo") }, { word: "shop", meaning: "商店", art: illustration("shop") }] },
+      { id: 10, title: "At the Zoo", subtitle: "动物最爱榜", reward: 3, mission: "beginner-zoo", art: "🦁", words: [{ word: "monkey", meaning: "猴子", art: "🐵" }, { word: "bear", meaning: "熊", art: "🐻" }, { word: "elephant", meaning: "大象", art: "🐘" }] },
+      { id: 11, title: "Where Is It?", subtitle: "玩具捉迷藏", reward: 3, mission: "beginner-positions", art: "📦", words: [{ word: "in", meaning: "在里面", art: boxPicture("in") }, { word: "on", meaning: "在上面", art: boxPicture("on") }, { word: "under", meaning: "在下面", art: boxPicture("under") }] },
+      { id: 12, title: "Birthday", subtitle: "生日派对", reward: 4, mission: "beginner-birthday", art: "🎂", words: [{ word: "balloon", meaning: "气球", art: "🎈" }, { word: "candle", meaning: "蜡烛", art: "🕯️" }, { word: "gift", meaning: "礼物", art: "🎁" }] },
+      { id: 13, title: "Lunch", subtitle: "农场小餐厅", reward: 3, mission: "beginner-lunch", art: "🍴", words: [{ word: "soup", meaning: "汤", art: "🍲" }, { word: "salad", meaning: "沙拉", art: "🥗" }, { word: "pizza", meaning: "披萨", art: "🍕" }] },
+      { id: 14, title: "I Can!", subtitle: "运动会报名", reward: 3, mission: "beginner-sports", art: "🏅", words: [{ word: "run", meaning: "跑步", art: "🏃" }, { word: "jump", meaning: "跳跃", art: illustration("jump") }, { word: "swim", meaning: "游泳", art: "🏊" }] },
+      { id: 15, title: "Hobbies", subtitle: "兴趣小队", reward: 3, mission: "beginner-hobbies", art: "🎨", words: [{ word: "paint", meaning: "画画", art: "🎨" }, { word: "sing", meaning: "唱歌", art: "🎤" }, { word: "dance", meaning: "跳舞", art: "💃" }] },
+      { id: 16, title: "Directions", subtitle: "小船寻宝记", reward: 4, mission: "beginner-directions", art: "🧭", words: [{ word: "left", meaning: "向左", art: "⬅️" }, { word: "right", meaning: "向右", art: "➡️" }, { word: "up", meaning: "向上", art: "⬆️" }] }
     ],
     questions: [
       { prompt: "听一听，找出 stand", chinese: "站起来是哪一个？", answer: "stand", options: [{ label: "stand", art: "🙆" }, { label: "sit", art: "🧘" }, { label: "clap", art: "👏" }] },
@@ -43,7 +67,15 @@ const levelCatalog = {
       { prompt: "听一听，找出 book", chinese: "书是哪一个？", answer: "book", options: [{ label: "book", art: "📖" }, { label: "pen", art: "🖊️" }, { label: "school", art: "🏫" }] },
       { prompt: "听一听，找出 sunny", chinese: "晴天是哪一个？", answer: "sunny", options: [{ label: "rainy", art: "🌧️" }, { label: "cloudy", art: "☁️" }, { label: "sunny", art: "☀️" }] },
       { prompt: "听一听，找出 happy", chinese: "开心是哪一个表情？", answer: "happy", options: [{ label: "sad", art: "😢" }, { label: "happy", art: "😄" }, { label: "tired", art: "🥱" }] },
-      { prompt: "听一听，找出 tree", chinese: "树是哪一个？", answer: "tree", options: [{ label: "sky", art: "🌤️" }, { label: "flower", art: "🌸" }, { label: "tree", art: "🌳" }] }
+      { prompt: "听一听，找出 tree", chinese: "树是哪一个？", answer: "tree", options: [{ label: "sky", art: "🌤️" }, { label: "flower", art: "🌸" }, { label: "tree", art: "🌳" }] },
+      { prompt: "听一听，找出 park", chinese: "听一听，去哪儿？", answer: "park", options: [{ label: "shop", art: illustration("shop") }, { label: "park", art: illustration("park") }, { label: "zoo", art: illustration("zoo") }] },
+      { prompt: "听一听，找出 monkey", chinese: "听一听，是哪种动物？", answer: "monkey", options: [{ label: "bear", art: "🐻" }, { label: "elephant", art: "🐘" }, { label: "monkey", art: "🐵" }] },
+      { prompt: "听一听，找出 under", chinese: "听一听，球在哪里？", answer: "under", options: [{ label: "under", art: boxPicture("under") }, { label: "on", art: boxPicture("on") }, { label: "in", art: boxPicture("in") }] },
+      { prompt: "听一听，找出 balloon", chinese: "听一听，派对需要什么？", answer: "balloon", options: [{ label: "gift", art: "🎁" }, { label: "balloon", art: "🎈" }, { label: "candle", art: "🕯️" }] },
+      { prompt: "听一听，找出 soup", chinese: "听一听，午餐点了什么？", answer: "soup", options: [{ label: "salad", art: "🥗" }, { label: "pizza", art: "🍕" }, { label: "soup", art: "🍲" }] },
+      { prompt: "听一听，找出 jump", chinese: "听一听，做哪个动作？", answer: "jump", options: [{ label: "jump", art: illustration("jump") }, { label: "run", art: "🏃" }, { label: "swim", art: "🏊" }] },
+      { prompt: "听一听，找出 sing", chinese: "听一听，喜欢做什么？", answer: "sing", options: [{ label: "dance", art: "💃" }, { label: "sing", art: "🎤" }, { label: "paint", art: "🎨" }] },
+      { prompt: "听一听，找出 left", chinese: "听一听，小船往哪儿走？", answer: "left", options: [{ label: "up", art: "⬆️" }, { label: "right", art: "➡️" }, { label: "left", art: "⬅️" }] }
     ]
   }
 };
@@ -289,8 +321,43 @@ Object.assign(pictureWords, {
   home: { art: "🏡", meaning: "家" }, beach: { art: "🏖️", meaning: "海滩" }, bag: { art: "🎒", meaning: "书包" }
 });
 
+function sticker(shape, color = "teal") {
+  return `<span class="sticker ${shape} ink-${color}"></span>`;
+}
+
+function tableware(item, color = "teal") {
+  const fill = { teal: "#15ac9c", red: "#f74e54", blue: "#3081ed", yellow: "#ffd428" }[color];
+  const shapes = {
+    cup: `<path d="M68 30h9a15 15 0 0 1 0 30H66" fill="none" stroke="${fill}" stroke-width="10"/>
+      <path d="M9 22h65l-5 46q-2 14-15 14H29Q16 82 14 68Z"/><ellipse cx="41.5" cy="22" rx="32.5" ry="9"/>
+      <ellipse cx="41.5" cy="22" rx="26" ry="5" fill="#16374d55"/><path d="M21 37l3 25"/>`,
+    bowl: `<rect x="28" y="74" width="44" height="9" rx="4"/><path d="M3 34h94a47 47 0 0 1-94 0"/>
+      <ellipse cx="50" cy="34" rx="47" ry="13"/><ellipse cx="50" cy="34" rx="39" ry="8" fill="#16374d55"/><path d="M18 48q4 11 17 17"/>`,
+    spoon: `<g transform="rotate(38 50 50)"><path d="M45 42h10l3 48a8 8 0 0 1-16 0Z"/>
+      <ellipse cx="50" cy="25" rx="19" ry="24"/><ellipse cx="50" cy="25" rx="14" ry="18" fill="#16374d33"/><path d="M42 24q0-6 6-11"/></g>`
+  };
+  return `<svg class="tableware" viewBox="0 0 100 100" fill="${fill}" aria-hidden="true">${shapes[item]}</svg>`;
+}
+
+function boxPicture(position, toy = "⚽") {
+  const y = { in: 64, on: 44, under: 91 }[position];
+  return `<svg class="toy-box" viewBox="0 0 100 100" aria-hidden="true">
+    ${position === "in" ? '<rect x="9" y="29" width="82" height="47" rx="9" fill="#91532d" stroke="#eea348" stroke-width="5"/>' : ""}
+    <text x="50" y="${y}" text-anchor="middle" font-size="43" font-weight="400">${toy}</text>
+    <g transform="translate(0 ${position === "under" ? 4 : 50})">
+      <rect x="9" width="82" height="44" rx="6" fill="#e48b3a"/>
+      <rect x="5" width="90" height="12" rx="4" fill="#ffc460"/>
+      <path d="M41 0h18v22l-9-4-9 4z" fill="#fff2c9"/>
+    </g>
+  </svg>`;
+}
+
+function illustration(key) {
+  return `<img src="images/${key}.svg" alt="" />`;
+}
+
 function picture(key) {
-  if (["desk", "mom", "dad"].includes(key)) return `<img src="images/${key}.svg" alt="" />`;
+  if (["desk", "mom", "dad"].includes(key)) return illustration(key);
   return pictureWords[key].art;
 }
 
@@ -307,7 +374,7 @@ function playMissionAudio([clip, ...rest]) {
 }
 
 function finishedPicture(id, view) {
-  const [first, second] = view.picked;
+  const [first, second, third] = view.picked;
   const a = picture(first);
   const b = second ? picture(second) : "";
   switch (id) {
@@ -317,8 +384,27 @@ function finishedPicture(id, view) {
       return `<span class="shell-group">${(view.round === 4 ? "⭐" : "🐚").repeat(Number(a))}</span>`;
     case "starter-toys":
       return `<span class="toy-set">${a.repeat(Number(b))}</span>`;
+    case "starter-shapes":
+      return sticker(first, second);
+    case "starter-fruit":
+      return `<span class="tray">${b.repeat(Number(a))}</span>`;
+    case "starter-farm":
+      return `<span class="herd">${`<span>${a}</span>`.repeat(Number(b))}</span>`;
+    case "starter-garden":
+      return `<span class="friends-pair">${a}🧺${b}</span>`;
+    case "starter-table":
+      return tableware(first, second);
+    case "beginner-sports":
+      return `<span class="slot can">${a}</span><span class="slot cannot">${b}</span>`;
+    case "beginner-zoo":
+      return `<span class="friends-pair">${a}❤️${b}</span>`;
+    case "beginner-positions":
+      return boxPicture(second, a);
+    case "beginner-birthday":
+      return `<span class="party-set">${a} · ${b.repeat(third ? Number(picture(third)) : 1)}</span>`;
     case "starter-food":
     case "beginner-food":
+    case "beginner-lunch":
       return `<span class="tray">${a}${b}</span>`;
     case "beginner-room":
       return `<span class="on-top">${a}</span>${b}`;
@@ -332,7 +418,19 @@ function finishedPicture(id, view) {
   }
 }
 
+function seaChart(view) {
+  const cells = Array(15).fill("");
+  let boat = 12;
+  for (const direction of view.picked) {
+    cells[boat] = picture(direction);
+    boat += { left: -1, right: 1, up: -5 }[direction];
+  }
+  cells[boat] = view.mode === "listen" ? "⛵" : "💎";
+  return `<div class="sea-chart">${cells.map(cell => `<span>${cell}</span>`).join("")}</div>`;
+}
+
 function missionScene(view, lesson, script) {
+  if (lesson.mission === "beginner-directions" && view.picked) return seaChart(view);
   const guga = `<img class="guide" src="miniprogram/images/guga.svg" alt="咕嘎" />`;
   const listening = view.mode === "listen";
   const count = script.count && listening;
@@ -351,9 +449,10 @@ function missionScene(view, lesson, script) {
     if (script.count && ["say", "model"].includes(view.mode)) display = `<span class="shell-group">${"🐚".repeat(Number(display))}</span>`;
   }
   if (board) {
-    const spot = key => `<button class="spot ${key} ${view.reveal && view.hint === key ? "suggested" : ""}" data-act="${key}" aria-label="${pictureWords[key].meaning}"></button>`;
-    const actor = board === "body" ? `<div class="body-map">${guga}${view.options.map(spot).join("")}</div>` :
-      `${view.options.map(spot).join("")}<span class="flying ${view.picked.at(-1) || ""}">🐦</span>`;
+    const spot = key => `<button class="spot ${key} ${view.reveal && view.hint === key ? "suggested" : ""}" data-act="${key}" aria-label="${pictureWords[key].meaning}">${board === "sea" ? picture(key) : ""}</button>`;
+    let actor = view.options.map(spot).join("");
+    if (board === "body") actor = `<div class="body-map">${guga}${actor}</div>`;
+    if (board === "nature") actor += `<span class="flying ${view.picked.at(-1) || ""}">🐦</span>`;
     return `<div class="mission-scene ${script.scene} ${board}">${actor}<div class="route">${display}</div></div>`;
   }
   return `<div class="mission-scene ${script.scene}">${guga}<div class="mission-picture ${count ? "basket" : ""}">${display}</div></div>`;
@@ -369,7 +468,8 @@ function missionChoices(view, script) {
     if (view.mode === "share") label = pictureWords[key].meaning;
     if (key === "hello" && view.mode !== "learn") label = "问好";
     if (key === "bye" && view.mode !== "learn") label = "道别";
-    const art = collect ? (view.round === 4 ? "⭐" : "🐚") : picture(key);
+    let art = collect ? (view.round === 4 ? "⭐" : "🐚") : picture(key);
+    if (script === missions["beginner-positions"] && view.picked?.length) art = boxPicture(key, picture(view.picked[0]));
     return `<button data-act="${key}" aria-label="${collect ? art : pictureWords[key].meaning}" class="${selected ? "selected" : ""} ${highlight ? "suggested" : ""}">
       <span>${art}</span>${label ? `<b>${label}</b>` : ""}${view.learned?.includes(key) ? "<i>✓</i>" : ""}
     </button>`;

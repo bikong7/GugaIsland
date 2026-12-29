@@ -13,7 +13,13 @@ function voiceId(text) {
 
 function missionAudioPath(clip) {
   if (clip === "again") return "audio/colors/again.mp3";
-  const newWords = ["four", "five", "six", "seven", "eight", "nine", "ten", "rabbit", "dolphin", "owl", "bag", "home", "beach"];
+  const newWords = [
+    "four", "five", "six", "seven", "eight", "nine", "ten", "rabbit", "dolphin", "owl", "bag", "home", "beach",
+    "circle", "square", "triangle", "hat", "shirt", "socks", "pear", "banana", "orange", "bus", "train", "boat",
+    "park", "zoo", "shop", "monkey", "bear", "elephant", "in", "on", "under", "balloon", "candle", "gift",
+    "cow", "pig", "duck", "carrot", "corn", "tomato", "cup", "bowl", "spoon", "fish", "crab", "whale",
+    "soup", "salad", "pizza", "run", "jump", "swim", "paint", "sing", "dance", "left", "right", "up"
+  ];
   if (/^[a-z]+$/.test(clip) && !newWords.includes(clip)) return `audio/${clip}.wav`;
   return `audio/missions/${voiceId(clip)}.mp3`;
 }
